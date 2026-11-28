@@ -414,3 +414,56 @@ body.admin-body {
     grid-template-columns: 1fr;
   }
 }
+
+/* Image Uploader & WebP Optimization Box */
+.image-uploader-box {
+  border: 2px dashed #cbd5e1;
+  border-radius: 8px;
+  padding: 14px;
+  background: #f8fafc;
+  text-align: center;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.image-uploader-box:hover, .image-uploader-box.dragover {
+  border-color: var(--admin-secondary);
+  background-color: #fff7ed;
+}
+.image-preview-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin-top: 10px;
+  text-align: left;
+}
+.image-preview-thumb {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background: #f1f5f9;
+}
+.image-preview-info {
+  flex: 1;
+  margin-left: 12px;
+}
+.image-preview-name {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #1e293b;
+  word-break: break-all;
+}
+.image-preview-badge {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 0.74rem;
+  color: #15803d;
+  background: #dcfce7;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+}

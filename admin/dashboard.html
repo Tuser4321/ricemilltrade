@@ -339,7 +339,7 @@
             <table class="admin-table">
               <thead>
                 <tr>
-                  <th>আইকন</th>
+                  <th>ছবি / আইকন</th>
                   <th>সার্ভিস শিরোনাম (EN)</th>
                   <th>সার্ভিস শিরোনাম (BN)</th>
                   <th>মূল ফিচারসমূহ</th>
@@ -366,6 +366,7 @@
             <table class="admin-table">
               <thead>
                 <tr>
+                  <th>কভার / ছবি</th>
                   <th>ক্যাটালগ শিরোনাম</th>
                   <th>ক্যাটাগরি</th>
                   <th>ফাইল সাইজ</th>
@@ -551,8 +552,32 @@
               </label>
             </div>
             <div class="form-group full-width">
-              <label class="form-label">ছবি ফাইলের পাথ বা URL</label>
-              <input type="text" id="pm_image" class="form-control" placeholder="assets/images/products/example.webp">
+              <label class="form-label">পণ্যের ছবি (Image Upload & Auto WebP)</label>
+              <div class="image-uploader-box" id="pm_dropzone">
+                <input type="file" id="pm_imageFile" accept="image/*" style="display:none;">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('pm_imageFile').click()">
+                  📷 কম্পিউটার বা মোবাইল থেকে ছবি সিলেক্ট করুন
+                </button>
+                <div style="font-size: 0.78rem; color: #64748b; margin-top: 6px;">
+                  যেকোনো সাইজের ইমেজ (JPEG, PNG, WebP) নির্বাচন করুন — স্বয়ংক্রিয়ভাবে <strong>WebP ফরম্যাটে অপ্টিমাইজ ও কম্প্রেস</strong> হবে।
+                </div>
+
+                <div id="pm_uploadStatus" style="display:none; font-size: 0.82rem; color: #0284c7; font-weight: 600; margin-top: 8px;">
+                  ⏳ ইমেজ প্রসেস ও WebP তে কনভার্ট হচ্ছে...
+                </div>
+
+                <div id="pm_previewBox" class="image-preview-container" style="display:none;">
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                    <img id="pm_previewImg" src="" alt="Preview" class="image-preview-thumb">
+                    <div class="image-preview-info">
+                      <div id="pm_previewName" class="image-preview-name">product.webp</div>
+                      <div id="pm_previewMeta" class="image-preview-badge">⚡ WebP অপ্টিমাইজড</div>
+                    </div>
+                  </div>
+                  <button type="button" class="btn btn-sm btn-danger" id="pm_removeImageBtn" style="padding: 4px 10px; font-size: 0.75rem;">রিমুভ</button>
+                </div>
+              </div>
+              <input type="text" id="pm_image" class="form-control" placeholder="বা সরাসরি ইমেজ লিংক / পাথ: assets/images/... বা data:image/webp..." style="margin-top: 6px; font-size: 0.82rem;">
             </div>
             <div class="form-group full-width">
               <label class="form-label">স্পেসিফিকেশন (কমা দিয়ে আলাদা করুন)</label>
@@ -604,6 +629,34 @@
             <div class="form-group full-width">
               <label class="form-label">সার্ভিস শিরোনাম (বাংলা) *</label>
               <input type="text" id="sm_titleBn" class="form-control" required placeholder="উদাঃ অটো রাইস মিল সম্পূর্ণ প্ল্যান্ট সেটআপ ও ইঞ্জিনিয়ারিং">
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">সার্ভিস কভার ইমেজ (ঐচ্ছিক - Image Upload & Auto WebP)</label>
+              <div class="image-uploader-box" id="sm_dropzone">
+                <input type="file" id="sm_imageFile" accept="image/*" style="display:none;">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('sm_imageFile').click()">
+                  📷 কম্পিউটার বা মোবাইল থেকে সার্ভিস ছবি আপলোড করুন
+                </button>
+                <div style="font-size: 0.78rem; color: #64748b; margin-top: 6px;">
+                  বড় সাইজের ছবি স্বয়ংক্রিয়ভাবে <strong>WebP ফরম্যাটে অপ্টিমাইজ ও কম্প্রেস</strong> হবে।
+                </div>
+
+                <div id="sm_uploadStatus" style="display:none; font-size: 0.82rem; color: #0284c7; font-weight: 600; margin-top: 8px;">
+                  ⏳ ইমেজ প্রসেস ও WebP তে কনভার্ট হচ্ছে...
+                </div>
+
+                <div id="sm_previewBox" class="image-preview-container" style="display:none;">
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                    <img id="sm_previewImg" src="" alt="Preview" class="image-preview-thumb">
+                    <div class="image-preview-info">
+                      <div id="sm_previewName" class="image-preview-name">service.webp</div>
+                      <div id="sm_previewMeta" class="image-preview-badge">⚡ WebP অপ্টিমাইজড</div>
+                    </div>
+                  </div>
+                  <button type="button" class="btn btn-sm btn-danger" id="sm_removeImageBtn" style="padding: 4px 10px; font-size: 0.75rem;">রিমুভ</button>
+                </div>
+              </div>
+              <input type="text" id="sm_image" class="form-control" placeholder="বা সরাসরি ইমেজ লিংক / পাথ: assets/images/... বা data:image/webp..." style="margin-top: 6px; font-size: 0.82rem;">
             </div>
             <div class="form-group full-width">
               <label class="form-label">সার্ভিস সংক্ষিপ্ত বিবরণ (ইংরেজি)</label>
@@ -659,8 +712,42 @@
               <input type="text" id="bm_categoryBn" class="form-control" placeholder="উদাঃ বয়লার, কম্প্রেসর, মিলিং পার্টস...">
             </div>
             <div class="form-group full-width">
+              <label class="form-label">ক্যাটালগ কভার ইমেজ (ঐচ্ছিক - Cover Image Upload & Auto WebP)</label>
+              <div class="image-uploader-box" id="bm_dropzone">
+                <input type="file" id="bm_imageFile" accept="image/*" style="display:none;">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('bm_imageFile').click()">
+                  📷 ক্যাটালগের কভার ছবি আপলোড করুন
+                </button>
+                <div style="font-size: 0.78rem; color: #64748b; margin-top: 6px;">
+                  বড় ছবি স্বয়ংক্রিয়ভাবে WebP তে অপ্টিমাইজ ও কম্প্রেস হবে।
+                </div>
+
+                <div id="bm_uploadStatus" style="display:none; font-size: 0.82rem; color: #0284c7; font-weight: 600; margin-top: 8px;">
+                  ⏳ ইমেজ প্রসেস ও WebP তে কনভার্ট হচ্ছে...
+                </div>
+
+                <div id="bm_previewBox" class="image-preview-container" style="display:none;">
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                    <img id="bm_previewImg" src="" alt="Preview" class="image-preview-thumb">
+                    <div class="image-preview-info">
+                      <div id="bm_previewName" class="image-preview-name">catalog.webp</div>
+                      <div id="bm_previewMeta" class="image-preview-badge">⚡ WebP অপ্টিমাইজড</div>
+                    </div>
+                  </div>
+                  <button type="button" class="btn btn-sm btn-danger" id="bm_removeImageBtn" style="padding: 4px 10px; font-size: 0.75rem;">রিমুভ</button>
+                </div>
+              </div>
+              <input type="text" id="bm_image" class="form-control" placeholder="বা সরাসরি কভার ছবির পাথ: assets/images/... বা data:image/webp..." style="margin-top: 6px; font-size: 0.82rem;">
+            </div>
+            <div class="form-group full-width">
               <label class="form-label">পিডিএফ ফাইলের পাথ বা URL *</label>
-              <input type="text" id="bm_path" class="form-control" required placeholder="উদাঃ assets/documents/Boiler_spare_list.pdf">
+              <div style="display:flex; gap:8px;">
+                <input type="text" id="bm_path" class="form-control" required placeholder="উদাঃ assets/documents/Boiler_spare_list.pdf">
+                <input type="file" id="bm_pdfFile" accept="application/pdf" style="display:none;">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('bm_pdfFile').click()" style="white-space:nowrap;">
+                  📁 PDF বাছুন
+                </button>
+              </div>
             </div>
             <div class="form-group">
               <label class="form-label">ডাউনলোড ফাইলের নাম</label>
@@ -707,8 +794,32 @@
             <input type="text" id="tm_phone" class="form-control">
           </div>
           <div class="form-group">
-            <label class="form-label">ছবি ফাইলের পাথ</label>
-            <input type="text" id="tm_image" class="form-control" placeholder="assets/images/team/rezaul-karim.webp">
+            <label class="form-label">টিম মেম্বারের ছবি (Image Upload & Auto WebP)</label>
+            <div class="image-uploader-box" id="tm_dropzone">
+              <input type="file" id="tm_imageFile" accept="image/*" style="display:none;">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('tm_imageFile').click()">
+                📷 মেম্বারের ছবি আপলোড করুন
+              </button>
+              <div style="font-size: 0.78rem; color: #64748b; margin-top: 6px;">
+                বড় ছবি স্বয়ংক্রিয়ভাবে WebP তে অপ্টিমাইজ ও কম্প্রেস হবে।
+              </div>
+
+              <div id="tm_uploadStatus" style="display:none; font-size: 0.82rem; color: #0284c7; font-weight: 600; margin-top: 8px;">
+                ⏳ ইমেজ প্রসেস ও WebP তে কনভার্ট হচ্ছে...
+              </div>
+
+              <div id="tm_previewBox" class="image-preview-container" style="display:none;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                  <img id="tm_previewImg" src="" alt="Preview" class="image-preview-thumb" style="border-radius:50%;">
+                  <div class="image-preview-info">
+                    <div id="tm_previewName" class="image-preview-name">team.webp</div>
+                    <div id="tm_previewMeta" class="image-preview-badge">⚡ WebP অপ্টিমাইজড</div>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-sm btn-danger" id="tm_removeImageBtn" style="padding: 4px 10px; font-size: 0.75rem;">রিমুভ</button>
+              </div>
+            </div>
+            <input type="text" id="tm_image" class="form-control" placeholder="assets/images/team/rezaul-karim.webp" style="margin-top: 6px; font-size: 0.82rem;">
           </div>
         </form>
       </div>

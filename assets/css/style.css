@@ -151,33 +151,26 @@ button, input, select, textarea {
 .logo-brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  text-decoration: none;
+  line-height: 1;
 }
 .logo-img {
-  height: 48px;
+  height: 52px;
+  max-height: 56px;
   width: auto;
+  max-width: 260px;
   object-fit: contain;
+  display: block;
+  transition: opacity 0.2s ease;
 }
-.brand-fallback {
-  display: flex;
-  flex-direction: column;
+.logo-brand:hover .logo-img {
+  opacity: 0.92;
 }
-.brand-name {
-  font-size: 1.35rem;
-  font-weight: 800;
-  color: var(--primary);
-  line-height: 1.1;
-  letter-spacing: -0.5px;
-}
-.brand-name span {
-  color: var(--secondary);
-}
-.brand-tag {
-  font-size: 0.72rem;
-  color: var(--text-muted);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+@media (max-width: 768px) {
+  .logo-img {
+    height: 44px;
+    max-height: 46px;
+  }
 }
 
 .nav-menu {

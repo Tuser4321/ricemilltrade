@@ -414,11 +414,23 @@ const RMT_APP = (() => {
     bindProductCardActions(container);
   }
 
+  function resolvePublicImg(src) {
+    if (!src) return 'assets/images/brand/logo.png';
+    src = src.trim();
+    if (src.startsWith('data:') || src.startsWith('blob:') || src.startsWith('http://') || src.startsWith('https://')) {
+      return src;
+    }
+    if (src.startsWith('../')) src = src.replace(/^(\.\.\/)+/, '');
+    if (src.startsWith('/')) src = src.replace(/^\//, '');
+    return src;
+  }
+
   function createProductCardHtml(p) {
     const isBn = state.lang === 'bn';
     const title = isBn ? p.nameBn || p.name : p.name;
     const catName = isBn ? (p.categoryBn || p.category) : p.category;
     const waUrl = getWhatsAppUrl(p.whatsappMsg || `Inquiry about ${p.name} (ID: ${p.id}).`);
+    const imgSrc = resolvePublicImg(p.image);
 
     const priceHtml = `<div class="price-hidden-bar">
     <span>📞 মূল্য জানতে কল করুন:</span>
@@ -429,7 +441,7 @@ const RMT_APP = (() => {
       <article class="product-card fade-in">
         <div class="product-img-box">
           <span class="product-badge">${catName}</span>
-          <img src="${p.image}" alt="${title}" class="product-img" loading="lazy" onerror="this.src='assets/images/brand/logo.png'">
+          <img src="${imgSrc}" alt="${title}" class="product-img" loading="lazy" onerror="this.src='assets/images/brand/logo.png'">
         </div>
         <div class="product-body">
           <h3 class="product-title">${title}</h3>
@@ -471,7 +483,7 @@ const RMT_APP = (() => {
 
     document.getElementById('modalProductTitle').textContent = title;
     document.getElementById('modalProductCategory').textContent = cat;
-    document.getElementById('modalProductImg').src = p.image;
+    document.getElementById('modalProductImg').src = resolvePublicImg(p.image);
     document.getElementById('modalProductImg').alt = title;
     document.getElementById('modalProductDesc').textContent = desc;
 
@@ -524,11 +536,12 @@ const RMT_APP = (() => {
       const name = isBn ? m.nameBn || m.name : m.name;
       const role = isBn ? m.roleBn || m.role : m.role;
       const waLink = getWhatsAppUrl(`Hello Rice Mill Trade, I would like to contact ${m.name} (${m.role}).`);
+      const imgSrc = resolvePublicImg(m.image);
 
       return `
         <article class="team-card fade-in">
           <div class="team-img-box">
-            <img src="${m.image}" alt="${name}" class="team-img" loading="lazy" onerror="this.src='assets/images/brand/logo.png'">
+            <img src="${imgSrc}" alt="${name}" class="team-img" loading="lazy" onerror="this.src='assets/images/brand/logo.png'">
           </div>
           <div class="team-body">
             <h3 class="team-name">${name}</h3>
@@ -554,9 +567,15 @@ const RMT_APP = (() => {
       const summary = isBn ? s.summaryBn || s.summary : s.summary;
       const waUrl = getWhatsAppUrl(s.whatsappMsg || `Inquiry for ${s.title}`);
 
+      const serviceMedia = s.image ? `
+        <div class="service-img-box" style="margin-bottom:14px; border-radius:8px; overflow:hidden; height:180px; background:#f1f5f9; border:1px solid #e2e8f0;">
+          <img src="${resolvePublicImg(s.image)}" alt="${title}" style="width:100%; height:100%; object-fit:cover;" onerror="this.parentElement.style.display='none'">
+        </div>
+      ` : `<div class="service-icon">${s.icon || '⚙️'}</div>`;
+
       return `
         <article class="service-card fade-in">
-          <div class="service-icon">${s.icon || '⚙️'}</div>
+          ${serviceMedia}
           <h3>${title}</h3>
           <p>${summary}</p>
           <a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm" style="margin-top:auto;">
@@ -575,9 +594,15 @@ const RMT_APP = (() => {
 
     container.innerHTML = state.brochures.map(b => {
       const title = isBn ? b.titleBn || b.title : b.title;
+      const brochureVisual = b.image ? `
+        <div class="brochure-thumb" style="width:52px; height:52px; border-radius:6px; overflow:hidden; flex-shrink:0; background:#f1f5f9; border:1px solid #cbd5e1; margin-right:4px;">
+          <img src="${resolvePublicImg(b.image)}" alt="${title}" style="width:100%; height:100%; object-fit:cover;" onerror="this.src='assets/images/brand/logo.png'">
+        </div>
+      ` : `<div class="brochure-icon">📄</div>`;
+
       return `
         <div class="brochure-card fade-in">
-          <div class="brochure-icon">📄</div>
+          ${brochureVisual}
           <div class="brochure-info" style="flex-grow: 1;">
             <h4>${title}</h4>
             <div class="brochure-meta">

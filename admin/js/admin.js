@@ -19,6 +19,11 @@ const RMT_ADMIN = (() => {
     editingTeamId: null
   };
 
+  let prodUploader = null;
+  let servUploader = null;
+  let brochUploader = null;
+  let teamUploader = null;
+
   // Check Session
   function checkAuth() {
     const s = localStorage.getItem('rmt_admin_session');
@@ -307,6 +312,196 @@ const RMT_ADMIN = (() => {
   }
 
   // Render Hero Slides in Admin
+  // Universal Image Path / Data URL Resolver for Admin Panel
+  function resolveAdminImg(src) {
+    if (!src) return '../assets/images/brand/logo.png';
+    src = src.trim();
+    if (src.startsWith('data:') || src.startsWith('blob:') || src.startsWith('http://') || src.startsWith('https://')) {
+      return src;
+    }
+    if (src.startsWith('../')) return src;
+    if (src.startsWith('/')) return '..' + src;
+    return '../' + src;
+  }
+
+  // Client-Side Image Resizer & Auto-WebP Converter
+  function processImageToWebP(file, maxDimension = 1000, quality = 0.82) {
+    return new Promise((resolve, reject) => {
+      if (!file || !file.type.startsWith('image/')) {
+        return reject(new Error('দয়া করে একটি সঠিক ইমেজ ফাইল নির্বাচন করুন (JPEG, PNG, WebP)'));
+      }
+
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('ফাইল পড়তে সমস্যা হয়েছে'));
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('ইমেজ প্রসেস করতে সমস্যা হয়েছে'));
+        img.onload = () => {
+          let width = img.width;
+          let height = img.height;
+
+          // Proportional scale down if exceeds maxDimension
+          if (width > maxDimension || height > maxDimension) {
+            if (width > height) {
+              height = Math.round((height * maxDimension) / width);
+              width = maxDimension;
+            } else {
+              width = Math.round((width * maxDimension) / height);
+              height = maxDimension;
+            }
+          }
+
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
+          ctx.drawImage(img, 0, 0, width, height);
+
+          let webpData = canvas.toDataURL('image/webp', quality);
+          if (!webpData.startsWith('data:image/webp')) {
+            webpData = canvas.toDataURL('image/jpeg', 0.85);
+          }
+
+          const originalSizeKb = (file.size / 1024).toFixed(1);
+          const compressedSizeKb = ((webpData.length * 3 / 4) / 1024).toFixed(1);
+
+          resolve({
+            dataUrl: webpData,
+            width,
+            height,
+            originalSizeKb,
+            compressedSizeKb,
+            name: file.name
+          });
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  // Setup Image Uploader with Drag-and-Drop and Auto-WebP Conversion
+  function setupImageUploader({
+    fileInputId,
+    textInputId,
+    previewBoxId,
+    previewImgId,
+    previewNameId,
+    previewMetaId,
+    removeBtnId,
+    statusId,
+    dropzoneId,
+    maxDimension = 1000,
+    quality = 0.82
+  }) {
+    const fileInput = document.getElementById(fileInputId);
+    const textInput = document.getElementById(textInputId);
+    const previewBox = document.getElementById(previewBoxId);
+    const previewImg = document.getElementById(previewImgId);
+    const previewName = document.getElementById(previewNameId);
+    const previewMeta = document.getElementById(previewMetaId);
+    const removeBtn = document.getElementById(removeBtnId);
+    const statusEl = document.getElementById(statusId);
+    const dropzone = document.getElementById(dropzoneId);
+
+    if (!fileInput || !textInput) return null;
+
+    function showPreview(src, name = 'image.webp', meta = '⚡ WebP রেডি') {
+      if (!src) {
+        if (previewBox) previewBox.style.display = 'none';
+        return;
+      }
+      if (previewImg) previewImg.src = resolveAdminImg(src);
+      if (previewName) previewName.textContent = name;
+      if (previewMeta) previewMeta.textContent = meta;
+      if (previewBox) previewBox.style.display = 'flex';
+    }
+
+    function clearPreview() {
+      if (fileInput) fileInput.value = '';
+      if (textInput) textInput.value = '';
+      if (previewBox) previewBox.style.display = 'none';
+      if (statusEl) statusEl.style.display = 'none';
+    }
+
+    async function handleFile(file) {
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        alert('দয়া করে একটি সঠিক ইমেজ ফাইল নির্বাচন করুন (JPEG, PNG, WebP)');
+        return;
+      }
+
+      if (statusEl) {
+        statusEl.textContent = '⏳ ইমেজ প্রসেস ও WebP তে কনভার্ট হচ্ছে...';
+        statusEl.style.display = 'block';
+      }
+
+      try {
+        const res = await processImageToWebP(file, maxDimension, quality);
+        textInput.value = res.dataUrl;
+        showPreview(
+          res.dataUrl,
+          res.name.replace(/\.[^/.]+$/, "") + '.webp',
+          `⚡ WebP অপ্টিমাইজড (${res.width}×${res.height}px | ${res.originalSizeKb} KB ➔ ${res.compressedSizeKb} KB)`
+        );
+        if (statusEl) statusEl.style.display = 'none';
+        showToast('ইমেজ সফলভাবে WebP তে অপ্টিমাইজ করা হয়েছে!');
+      } catch (err) {
+        if (statusEl) statusEl.style.display = 'none';
+        alert('ইমেজ কনভার্ট করতে সমস্যা হয়েছে: ' + err.message);
+      }
+    }
+
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (file) handleFile(file);
+    });
+
+    if (removeBtn) {
+      removeBtn.addEventListener('click', () => {
+        clearPreview();
+        showToast('ইমেজ মুছে ফেলা হয়েছে');
+      });
+    }
+
+    textInput.addEventListener('input', () => {
+      const val = textInput.value.trim();
+      if (val) {
+        showPreview(val, val.split('/').pop() || 'image', 'কাস্টম পাথ / URL');
+      } else {
+        if (previewBox) previewBox.style.display = 'none';
+      }
+    });
+
+    if (dropzone) {
+      ['dragenter', 'dragover'].forEach(eventName => {
+        dropzone.addEventListener(eventName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropzone.classList.add('dragover');
+        });
+      });
+      ['dragleave', 'drop'].forEach(eventName => {
+        dropzone.addEventListener(eventName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropzone.classList.remove('dragover');
+        });
+      });
+      dropzone.addEventListener('drop', (e) => {
+        const files = e.dataTransfer && e.dataTransfer.files;
+        if (files && files.length > 0) {
+          handleFile(files[0]);
+        }
+      });
+    }
+
+    return { showPreview, clearPreview };
+  }
+
+  // Render Hero Slides in Admin
   function renderHeroSlidesList() {
     const container = document.getElementById('adminHeroSlidesList');
     if (!container) return;
@@ -320,7 +515,7 @@ const RMT_ADMIN = (() => {
     container.innerHTML = slides.map((s, idx) => `
       <div style="display:flex; align-items:center; gap:16px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:12px 16px;">
         <span style="font-weight:700; color:var(--admin-primary); font-size:1.1rem; width:30px;">#${idx + 1}</span>
-        <img src="../${s.image}" style="width:100px; height:60px; object-fit:cover; border-radius:6px; border:1px solid #cbd5e1;" onerror="this.src='../assets/images/brand/logo.png'">
+        <img src="${resolveAdminImg(s.image)}" style="width:100px; height:60px; object-fit:cover; border-radius:6px; border:1px solid #cbd5e1;" onerror="this.src='../assets/images/brand/logo.png'">
         <div style="flex:1;">
           <strong style="color:#1e293b; font-size:0.95rem;">${s.title}</strong>
           <div style="font-size:0.8rem; color:#64748b; margin-top:2px;">${s.badge} | ${s.subtitle}</div>
@@ -362,7 +557,7 @@ const RMT_ADMIN = (() => {
       const isPriceHidden = p.hidePrice !== false;
       return `
         <tr>
-          <td><img src="../${p.image}" class="table-img" onerror="this.src='../assets/images/brand/logo.png'"></td>
+          <td><img src="${resolveAdminImg(p.image)}" class="table-img" onerror="this.src='../assets/images/brand/logo.png'"></td>
           <td><code>${p.id}</code></td>
           <td><strong>${p.name}</strong><br><small style="color:#64748b;">${p.nameBn || ''}</small></td>
           <td><span style="background:#e2e8f0; padding:2px 8px; border-radius:4px; font-size:0.75rem;">${p.category}</span></td>
@@ -422,6 +617,7 @@ const RMT_ADMIN = (() => {
     document.getElementById('pm_id').value = 'prod-' + Date.now().toString().slice(-4);
     document.getElementById('pm_price').value = 'আলোচনা সাপেক্ষ';
     document.getElementById('pm_hidePrice').checked = true;
+    if (prodUploader) prodUploader.clearPreview();
     document.getElementById('productModal').classList.add('active');
   }
 
@@ -436,10 +632,19 @@ const RMT_ADMIN = (() => {
     document.getElementById('pm_category').value = p.category;
     document.getElementById('pm_price').value = p.price || 'আলোচনা সাপেক্ষ';
     document.getElementById('pm_hidePrice').checked = (p.hidePrice !== false);
-    document.getElementById('pm_image').value = p.image;
+    document.getElementById('pm_image').value = p.image || '';
     document.getElementById('pm_specs').value = (p.specs || []).join(', ');
     document.getElementById('pm_descriptionBn').value = p.descriptionBn || '';
     document.getElementById('pm_featured').checked = !!p.featured;
+
+    if (prodUploader) {
+      if (p.image) {
+        prodUploader.showPreview(p.image, p.name || 'product.webp', 'বর্তমান ছবি');
+      } else {
+        prodUploader.clearPreview();
+      }
+    }
+
     document.getElementById('productModal').classList.add('active');
   }
 
@@ -505,9 +710,12 @@ const RMT_ADMIN = (() => {
 
     tbody.innerHTML = state.services.map((s) => {
       const featCount = (s.featuresBn || s.features || []).length;
+      const mediaCol = s.image
+        ? `<img src="${resolveAdminImg(s.image)}" class="table-img" onerror="this.src='../assets/images/brand/logo.png'">`
+        : `<span style="font-size:1.6rem; text-align:center;">${s.icon || '⚙️'}</span>`;
       return `
         <tr>
-          <td style="font-size:1.6rem; text-align:center;">${s.icon || '⚙️'}</td>
+          <td style="text-align:center;">${mediaCol}</td>
           <td><strong>${s.title}</strong></td>
           <td>${s.titleBn || '-'}</td>
           <td>
@@ -532,6 +740,8 @@ const RMT_ADMIN = (() => {
     document.getElementById('serviceForm').reset();
     document.getElementById('sm_id').value = 'srv-' + Date.now().toString().slice(-4);
     document.getElementById('sm_icon').value = '⚙️';
+    document.getElementById('sm_image').value = '';
+    if (servUploader) servUploader.clearPreview();
     document.getElementById('serviceModal').classList.add('active');
   }
 
@@ -542,6 +752,7 @@ const RMT_ADMIN = (() => {
     document.getElementById('serviceModalTitle').textContent = 'সার্ভিস এডিট: ' + (s.titleBn || s.title);
     document.getElementById('sm_id').value = s.id;
     document.getElementById('sm_icon').value = s.icon || '⚙️';
+    document.getElementById('sm_image').value = s.image || '';
     document.getElementById('sm_title').value = s.title || '';
     document.getElementById('sm_titleBn').value = s.titleBn || '';
     document.getElementById('sm_summary').value = s.summary || '';
@@ -552,6 +763,14 @@ const RMT_ADMIN = (() => {
     const fe = Array.isArray(s.features) ? s.features.join('\n') : '';
     document.getElementById('sm_featuresBn').value = fb;
     document.getElementById('sm_features').value = fe;
+
+    if (servUploader) {
+      if (s.image) {
+        servUploader.showPreview(s.image, s.title || 'service.webp', 'বর্তমান সার্ভিস ছবি');
+      } else {
+        servUploader.clearPreview();
+      }
+    }
 
     document.getElementById('serviceModal').classList.add('active');
   }
@@ -567,6 +786,7 @@ const RMT_ADMIN = (() => {
     }
 
     const icon = document.getElementById('sm_icon').value.trim() || '⚙️';
+    const image = document.getElementById('sm_image').value.trim();
     const summary = document.getElementById('sm_summary').value.trim();
     const summaryBn = document.getElementById('sm_summaryBn').value.trim();
     const wa = document.getElementById('sm_whatsappMsg').value.trim() || `Inquiry for ${title}`;
@@ -580,6 +800,7 @@ const RMT_ADMIN = (() => {
     const serviceObj = {
       id: sid,
       icon,
+      image,
       title,
       titleBn,
       summary,
@@ -623,32 +844,38 @@ const RMT_ADMIN = (() => {
     if (!tbody) return;
 
     if (state.brochures.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:30px; color:#64748b;">কোনো ক্যাটালগ বা ব্রোশার অন্তর্ভুক্ত নেই। "নতুন ক্যাটালগ যোগ করুন" এ ক্লিক করুন।</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:30px; color:#64748b;">কোনো ক্যাটালগ বা ব্রোশার অন্তর্ভুক্ত নেই। "নতুন ক্যাটালগ যোগ করুন" এ ক্লিক করুন।</td></tr>`;
       return;
     }
 
-    tbody.innerHTML = state.brochures.map((b) => `
-      <tr>
-        <td>
-          <strong>${b.title}</strong><br>
-          <small style="color:#64748b;">${b.titleBn || ''}</small>
-        </td>
-        <td>
-          <span style="background:#e0f2fe; color:#0369a1; padding:2px 8px; border-radius:4px; font-size:0.75rem; font-weight:600;">
-            ${b.categoryBn || b.category || 'General'}
-          </span>
-        </td>
-        <td><strong>${b.fileSize || 'N/A'}</strong></td>
-        <td><code style="font-size:0.8rem;">${b.path}</code></td>
-        <td>
-          <div style="display:flex; gap:6px;">
-            <a href="../${b.path}" download="${b.filename || 'catalog.pdf'}" class="btn btn-secondary btn-sm" target="_blank">📥 প্রিভিউ</a>
-            <button class="btn btn-primary btn-sm" onclick="RMT_ADMIN.openEditBrochureModal('${b.id}')">✏️ এডিট</button>
-            <button class="btn btn-danger btn-sm" onclick="RMT_ADMIN.deleteBrochure('${b.id}')">🗑️ মুছুন</button>
-          </div>
-        </td>
-      </tr>
-    `).join('');
+    tbody.innerHTML = state.brochures.map((b) => {
+      const coverCol = b.image
+        ? `<img src="${resolveAdminImg(b.image)}" class="table-img" onerror="this.src='../assets/images/brand/logo.png'">`
+        : `<span style="font-size:1.5rem; text-align:center;">📄</span>`;
+      return `
+        <tr>
+          <td style="text-align:center;">${coverCol}</td>
+          <td>
+            <strong>${b.title}</strong><br>
+            <small style="color:#64748b;">${b.titleBn || ''}</small>
+          </td>
+          <td>
+            <span style="background:#e0f2fe; color:#0369a1; padding:2px 8px; border-radius:4px; font-size:0.75rem; font-weight:600;">
+              ${b.categoryBn || b.category || 'General'}
+            </span>
+          </td>
+          <td><strong>${b.fileSize || 'N/A'}</strong></td>
+          <td><code style="font-size:0.8rem;">${b.path}</code></td>
+          <td>
+            <div style="display:flex; gap:6px;">
+              <a href="../${b.path}" download="${b.filename || 'catalog.pdf'}" class="btn btn-secondary btn-sm" target="_blank">📥 প্রিভিউ</a>
+              <button class="btn btn-primary btn-sm" onclick="RMT_ADMIN.openEditBrochureModal('${b.id}')">✏️ এডিট</button>
+              <button class="btn btn-danger btn-sm" onclick="RMT_ADMIN.deleteBrochure('${b.id}')">🗑️ মুছুন</button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join('');
   }
 
   function openAddBrochureModal() {
@@ -656,6 +883,8 @@ const RMT_ADMIN = (() => {
     document.getElementById('brochureModalTitle').textContent = 'নতুন ক্যাটালগ যোগ করুন';
     document.getElementById('brochureForm').reset();
     document.getElementById('bm_id').value = 'doc-' + Date.now().toString().slice(-4);
+    document.getElementById('bm_image').value = '';
+    if (brochUploader) brochUploader.clearPreview();
     document.getElementById('brochureModal').classList.add('active');
   }
 
@@ -669,9 +898,18 @@ const RMT_ADMIN = (() => {
     document.getElementById('bm_titleBn').value = b.titleBn || '';
     document.getElementById('bm_category').value = b.category || '';
     document.getElementById('bm_categoryBn').value = b.categoryBn || '';
+    document.getElementById('bm_image').value = b.image || '';
     document.getElementById('bm_path').value = b.path || '';
     document.getElementById('bm_filename').value = b.filename || '';
     document.getElementById('bm_fileSize').value = b.fileSize || '';
+
+    if (brochUploader) {
+      if (b.image) {
+        brochUploader.showPreview(b.image, b.title || 'catalog.webp', 'বর্তমান কভার');
+      } else {
+        brochUploader.clearPreview();
+      }
+    }
 
     document.getElementById('brochureModal').classList.add('active');
   }
@@ -694,6 +932,7 @@ const RMT_ADMIN = (() => {
 
     const category = document.getElementById('bm_category').value.trim() || 'General';
     const categoryBn = document.getElementById('bm_categoryBn').value.trim() || category;
+    const image = document.getElementById('bm_image').value.trim();
     let filename = document.getElementById('bm_filename').value.trim();
     if (!filename) {
       filename = path.split('/').pop() || 'catalog.pdf';
@@ -706,6 +945,7 @@ const RMT_ADMIN = (() => {
       titleBn,
       filename,
       path,
+      image,
       fileSize,
       category,
       categoryBn
@@ -746,12 +986,15 @@ const RMT_ADMIN = (() => {
 
     tbody.innerHTML = state.team.map(m => `
       <tr>
-        <td><img src="../${m.image}" class="table-img" style="border-radius:50%;" onerror="this.src='../assets/images/brand/logo.png'"></td>
+        <td><img src="${resolveAdminImg(m.image)}" class="table-img" style="border-radius:50%;" onerror="this.src='../assets/images/brand/logo.png'"></td>
         <td><strong>${m.name}</strong><br><small style="color:var(--admin-secondary);">${m.nameBn || ''}</small></td>
         <td>${m.roleBn || m.role}</td>
         <td>${m.phone}</td>
         <td>
-          <button class="btn btn-danger btn-sm" onclick="RMT_ADMIN.deleteTeamMember('${m.id}')">মুছুন</button>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-primary btn-sm" onclick="RMT_ADMIN.openEditTeamModal('${m.id}')">✏️ এডিট</button>
+            <button class="btn btn-danger btn-sm" onclick="RMT_ADMIN.deleteTeamMember('${m.id}')">🗑️ মুছুন</button>
+          </div>
         </td>
       </tr>
     `).join('');
@@ -766,8 +1009,35 @@ const RMT_ADMIN = (() => {
   }
 
   function openAddTeamModal() {
+    state.editingTeamId = null;
+    document.getElementById('teamModalTitle').textContent = 'নতুন টিম মেম্বার যোগ করুন';
     document.getElementById('teamForm').reset();
     document.getElementById('tm_id').value = 'team-' + Date.now().toString().slice(-4);
+    document.getElementById('tm_image').value = '';
+    if (teamUploader) teamUploader.clearPreview();
+    document.getElementById('teamModal').classList.add('active');
+  }
+
+  function openEditTeamModal(tid) {
+    const m = state.team.find(item => item.id === tid);
+    if (!m) return;
+    state.editingTeamId = tid;
+    document.getElementById('teamModalTitle').textContent = 'টিম মেম্বার এডিট: ' + (m.nameBn || m.name);
+    document.getElementById('tm_id').value = m.id;
+    document.getElementById('tm_name').value = m.name || '';
+    document.getElementById('tm_nameBn').value = m.nameBn || '';
+    document.getElementById('tm_role').value = m.role || '';
+    document.getElementById('tm_phone').value = m.phone || '';
+    document.getElementById('tm_image').value = m.image || '';
+
+    if (teamUploader) {
+      if (m.image) {
+        teamUploader.showPreview(m.image, m.name || 'team.webp', 'বর্তমান ছবি');
+      } else {
+        teamUploader.clearPreview();
+      }
+    }
+
     document.getElementById('teamModal').classList.add('active');
   }
 
@@ -784,7 +1054,17 @@ const RMT_ADMIN = (() => {
       return;
     }
 
-    state.team.push({ id, name, nameBn, role, roleBn: role, phone, image });
+    const memberObj = { id, name, nameBn, role, roleBn: role, phone, image };
+
+    if (state.editingTeamId) {
+      const idx = state.team.findIndex(t => t.id === state.editingTeamId);
+      if (idx !== -1) {
+        state.team[idx] = { ...state.team[idx], ...memberObj };
+      }
+    } else {
+      state.team.push(memberObj);
+    }
+
     saveEntity('team', state.team);
     closeModals();
     renderTeamTable();
@@ -1079,6 +1359,76 @@ const RMT_ADMIN = (() => {
     const saveTeamBtn = document.getElementById('saveTeamModalBtn');
     if (saveTeamBtn) saveTeamBtn.addEventListener('click', handleSaveTeamModal);
 
+    // Image Uploaders with Auto-WebP
+    prodUploader = setupImageUploader({
+      fileInputId: 'pm_imageFile',
+      textInputId: 'pm_image',
+      previewBoxId: 'pm_previewBox',
+      previewImgId: 'pm_previewImg',
+      previewNameId: 'pm_previewName',
+      previewMetaId: 'pm_previewMeta',
+      removeBtnId: 'pm_removeImageBtn',
+      statusId: 'pm_uploadStatus',
+      dropzoneId: 'pm_dropzone'
+    });
+
+    servUploader = setupImageUploader({
+      fileInputId: 'sm_imageFile',
+      textInputId: 'sm_image',
+      previewBoxId: 'sm_previewBox',
+      previewImgId: 'sm_previewImg',
+      previewNameId: 'sm_previewName',
+      previewMetaId: 'sm_previewMeta',
+      removeBtnId: 'sm_removeImageBtn',
+      statusId: 'sm_uploadStatus',
+      dropzoneId: 'sm_dropzone'
+    });
+
+    brochUploader = setupImageUploader({
+      fileInputId: 'bm_imageFile',
+      textInputId: 'bm_image',
+      previewBoxId: 'bm_previewBox',
+      previewImgId: 'bm_previewImg',
+      previewNameId: 'bm_previewName',
+      previewMetaId: 'bm_previewMeta',
+      removeBtnId: 'bm_removeImageBtn',
+      statusId: 'bm_uploadStatus',
+      dropzoneId: 'bm_dropzone'
+    });
+
+    teamUploader = setupImageUploader({
+      fileInputId: 'tm_imageFile',
+      textInputId: 'tm_image',
+      previewBoxId: 'tm_previewBox',
+      previewImgId: 'tm_previewImg',
+      previewNameId: 'tm_previewName',
+      previewMetaId: 'tm_previewMeta',
+      removeBtnId: 'tm_removeImageBtn',
+      statusId: 'tm_uploadStatus',
+      dropzoneId: 'tm_dropzone'
+    });
+
+    // PDF File Selector for Brochure
+    const pdfPicker = document.getElementById('bm_pdfFile');
+    if (pdfPicker) {
+      pdfPicker.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) {
+          const fn = file.name;
+          document.getElementById('bm_filename').value = fn;
+          const sz = (file.size > 1048576) 
+            ? (file.size / 1048576).toFixed(2) + ' MB' 
+            : (file.size / 1024).toFixed(1) + ' KB';
+          document.getElementById('bm_fileSize').value = sz;
+          const pathEl = document.getElementById('bm_path');
+          if (!pathEl.value || pathEl.value.startsWith('assets/documents/')) {
+            pathEl.value = 'assets/documents/' + fn;
+          }
+          showToast(`পিডিএফ '${fn}' নির্বাচন করা হয়েছে (${sz})`);
+        }
+      });
+    }
+
     // Security Form
     const secForm = document.getElementById('adminSecurityForm');
     if (secForm) secForm.addEventListener('submit', handleSaveSecurityForm);
@@ -1123,6 +1473,7 @@ const RMT_ADMIN = (() => {
     deleteBrochure,
     // Team
     openAddTeamModal,
+    openEditTeamModal,
     deleteTeamMember,
     // Utility
     exportAllData,
