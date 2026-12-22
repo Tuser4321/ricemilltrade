@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>আমাদের সম্পর্কে ও নেতৃত্ব | Rice Mill Trade</title>
   <meta name="description" content="রাইস মিল ট্রেডের পরিচিতি, পরিচালনা পর্ষদ এবং ভিশন - সিইও রেজাউল করিম, সিএফও মোঃ আমিরুল ইসলাম ও সহকারী ব্যবস্থাপক মোঃ হেলাল মিঞা।">
   <link rel="icon" type="image/png" href="assets/images/brand/logo.png">
@@ -16,10 +16,13 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://ricemilltrade.com/assets/images/brand/meta-og-image.jpg">
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
   <link rel="canonical" href="https://ricemilltrade.com/about.html">
-  <!-- JSON-LD Structured Data for Google Search -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -57,77 +60,92 @@
 <body>
   <a href="#main-content" class="skip-link">মূল কন্টেন্টে চলে যান</a>
 
-  <!-- Header -->
-  <header class="header">
-    <div class="container navbar">
-      <a href="index.html" class="logo-brand" aria-label="Rice Mill Trade">
-        <img src="assets/images/brand/logo.png" alt="Rice Mill Trade" class="logo-img">
-      </a>
+  <!-- Floating Pill Header -->
+  <div class="header-spacer">
+    <header class="header">
+      <div class="container">
+        <div class="header-pill">
+          <a href="index.html" class="logo-brand" aria-label="Rice Mill Trade">
+            <img src="assets/images/brand/logo.png" alt="Rice Mill Trade — Your Reliable Partner in Your Business" class="logo-img">
+          </a>
 
-      <nav class="nav-menu" id="navMenu">
-        <a href="index.html" class="nav-link" data-i18n="home">হোম</a>
-        <a href="about.html" class="nav-link active" data-i18n="about">আমাদের সম্পর্কে</a>
-        <a href="services.html" class="nav-link" data-i18n="services">সার্ভিসসমূহ</a>
-        <a href="products.html" class="nav-link" data-i18n="products">পণ্য ক্যাটালগ</a>
-        <a href="contact.html" class="nav-link" data-i18n="contact">যোগাযোগ</a>
-      </nav>
+          <nav class="nav-menu" id="navMenu" aria-label="Primary">
+            <a href="index.html" class="nav-link" data-i18n="home">হোম</a>
+            <a href="about.html" class="nav-link active" aria-current="page" data-i18n="about">আমাদের সম্পর্কে</a>
+            <a href="services.html" class="nav-link" data-i18n="services">সার্ভিসসমূহ</a>
+            <a href="products.html" class="nav-link" data-i18n="products">পণ্য ক্যাটালগ</a>
+            <a href="contact.html" class="nav-link" data-i18n="contact">যোগাযোগ</a>
+          </nav>
 
-      <div class="header-actions">
-        <!-- 4 Languages: বাংলা, English, 中文, Türkçe -->
-        <div class="lang-switcher" aria-label="Language Selector">
-          <button class="lang-btn active" data-lang="bn">বাং</button>
-          <button class="lang-btn" data-lang="en">EN</button>
-          <button class="lang-btn" data-lang="zh">中</button>
-          <button class="lang-btn" data-lang="tr">TR</button>
+          <div class="header-actions">
+            <div class="lang-switcher" aria-label="Language Selector">
+              <button class="lang-btn active" data-lang="bn" type="button">বাং</button>
+              <button class="lang-btn" data-lang="en" type="button">EN</button>
+              <button class="lang-btn" data-lang="zh" type="button">中</button>
+              <button class="lang-btn" data-lang="tr" type="button">TR</button>
+            </div>
+            <a href="contact.html#quote" class="btn-nav-quote">
+              <span data-i18n="getQuote">কোটেশন নিন</span>
+              <span class="btn-pill-circle" aria-hidden="true">&rarr;</span>
+            </a>
+            <button class="hamburger" id="hamburger" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navMenu">
+              <span></span><span></span><span></span>
+            </button>
+          </div>
         </div>
-        <a href="contact.html#quote" class="btn-nav-quote" data-i18n="getQuote">কোটেশন নিন</a>
-        <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
-          <span></span><span></span><span></span>
-        </button>
       </div>
-    </div>
-  </header>
+    </header>
+  </div>
+  <div class="nav-backdrop" id="navBackdrop"></div>
 
   <main id="main-content">
     <section class="page-header">
-      <div class="container page-header-content">
+      <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="index.html">হোম</a>
           <span>/</span>
           <span>আমাদের সম্পর্কে</span>
         </nav>
         <h1>আমাদের পরিচিতি ও পরিচালনা পর্ষদ</h1>
-        <p>বাংলাদেশের অটো রাইস মিল শিল্পে জেনুইন স্পেয়ার পার্টস, টেকসই মেশিনারিজ ও আধুনিক সোলার সলিউশনের নির্ভরযোগ্য অগ্রপথিক।</p>
+        <p>Your Reliable Partner in Your Business — অটো রাইস মিল শিল্পে জেনুইন পার্টস ও আধুনিক সোলার সলিউশন।</p>
       </div>
     </section>
 
-    <!-- Company Story -->
-    <section class="section" style="padding:60px 0;">
+    <!-- Company Story Split -->
+    <section class="section">
       <div class="container">
-        <div class="grid grid-2" style="align-items:center; gap:36px;">
+        <div class="about-split">
           <div class="fade-in">
-            <span class="section-title-badge">পরিচিতি</span>
-            <h2 style="font-size:2rem; color:var(--primary-dark); margin-bottom:14px;">রাইস মিল ট্রেড: আপনার ব্যবসায় বিশ্বস্ত সহযোগী</h2>
-            <p style="color:var(--text-main); font-size:1rem; margin-bottom:14px; line-height:1.6;">
-              রাইস মিল ট্রেড (Rice Mill Trade) বাংলাদেশের অন্যতম শীর্ষস্থানীয় শিল্প সরবরাহকারী প্রতিষ্ঠান। আমরা অটো রাইস মিলের স্পেয়ার পার্টস, নতুন ও রিকন্ডিশন্ড মেশিনারিজ এবং ইন্ডাস্ট্রিয়াল সোলার পাওয়ার প্রজেক্ট নিয়ে কাজ করি।
+            <span class="eyebrow-pill" data-i18n="aboutBadge">পরিচিতি</span>
+            <h2 style="font-size: clamp(1.75rem, 1.15rem + 1.6vw, 2.5rem); margin-bottom: 14px;">রাইস মিল ট্রেড: আপনার ব্যবসায় বিশ্বস্ত সহযোগী</h2>
+            <p style="color: var(--text-body); margin-bottom: 14px;">
+              রাইস মিল ট্রেড (Rice Mill Trade) বাংলাদেশের শীর্ষস্থানীয় শিল্প সরবরাহকারী। অটো রাইস মিলের জেনুইন স্পেয়ার পার্টস, মেশিনারিজ ও ইন্ডাস্ট্রিয়াল সোলার প্রজেক্টে আমরা নিরবচ্ছিন্ন সেবা দিয়ে আসছি।
             </p>
-            <p style="color:var(--text-muted); font-size:0.92rem; margin-bottom:18px; line-height:1.6;">
-              আমাদের মূল লক্ষ্য হলো দেশের রাইস মিল মালিকদের এমন সব জেনুইন পার্টস ও টেকনোলজি সরবরাহ করা, যার ফলে মিলের ব্রেকডাউন সময় শূন্যের কোঠায় নেমে আসে এবং উৎপাদন বৃদ্ধি পায়।
-            </p>
-            <div style="display:flex; gap:12px;">
-              <a href="products.html" class="btn btn-secondary">পণ্য ক্যাটালগ দেখুন</a>
+            <ul class="bullet-dots-list">
+              <li>১৫+ বছরের ইঞ্জিনিয়ারিং ও সাপ্লাই চেইন অভিজ্ঞতা</li>
+              <li>ঢাকা (নিকুঞ্জ-২) ও মানিকগঞ্জ থেকে সরাসরি ডেলিভারি</li>
+              <li>ব্রেকডাউন শূন্যে রাখতে ২৪/৭ অন-কল টেকনিক্যাল সাপোর্ট</li>
+            </ul>
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+              <a href="products.html" class="btn-pill-cta btn-pill-red">
+                <span data-i18n="products">পণ্য ক্যাটালগ দেখুন</span>
+                <span class="btn-pill-circle" aria-hidden="true">&rarr;</span>
+              </a>
               <a href="contact.html" class="btn btn-outline">যোগাযোগ করুন</a>
             </div>
           </div>
 
-          <div class="fade-in" style="text-align:center;">
-            <div style="background:#fff; padding:24px; border-radius:12px; box-shadow:var(--shadow-sm); border:1px solid var(--border-color);">
-              <img src="assets/images/brand/logo.png" alt="Rice Mill Trade Official Logo" style="max-height:120px; margin:0 auto 16px auto;">
-              <div style="border-top:1px solid #f1f5f9; padding-top:14px; text-align:left; font-size:0.88rem; color:#475569;">
-                <p style="margin-bottom:6px;"><strong>ব্যবসায়িক নাম:</strong> রাইস মিল ট্রেড (ricemilltrade.com)</p>
-                <p style="margin-bottom:6px;"><strong>প্রধান কার্যালয়:</strong> নিকুঞ্জ-২, খিলক্ষেত, ঢাকা-১২২৯</p>
-                <p style="margin-bottom:6px;"><strong>শাখা কার্যালয়:</strong> আউতপাড়া, বেতিলা, মানিকগঞ্জ সদর</p>
-                <p><strong>হটলাইন:</strong> 01348249343</p>
+          <div class="fade-in">
+            <div style="background: var(--surface-tint); padding: 28px; border-radius: 26px; border: 1px solid var(--border-tint); box-shadow: var(--shadow-md); text-align:center;">
+              <img src="assets/images/brand/logo.png" alt="Rice Mill Trade Official Logo" style="max-height: 110px; margin: 0 auto 14px auto;">
+              <div style="font-family: var(--font-display); font-weight: 700; color: var(--primary); font-size: 0.95rem; margin-bottom: 18px;">
+                Your Reliable Partner in Your Business
+              </div>
+              <div style="background: #ffffff; border-radius: 16px; padding: 18px; text-align:left; font-size: 0.9rem; color: var(--text-body); border: 1px solid var(--border-tint);">
+                <p style="margin-bottom:8px;"><strong>প্রতিষ্ঠান:</strong> রাইস মিল ট্রেড (ricemilltrade.com)</p>
+                <p style="margin-bottom:8px;"><strong>প্রধান কার্যালয়:</strong> নিকুঞ্জ-২, খিলক্ষেত, ঢাকা-১২২৯</p>
+                <p style="margin-bottom:8px;"><strong>শাখা কার্যালয়:</strong> আউতপাড়া, বেতিলা, মানিকগঞ্জ সদর</p>
+                <p><strong>হটলাইন:</strong> 01348249343 | ricemilltrade@gmail.com</p>
               </div>
             </div>
           </div>
@@ -136,10 +154,10 @@
     </section>
 
     <!-- Leadership Team -->
-    <section class="section section-alt" style="padding:60px 0;">
+    <section class="section section-tint">
       <div class="container">
-        <div class="section-title fade-in" style="margin-bottom:35px;">
-          <span class="section-title-badge">পরিচালনা পর্ষদ</span>
+        <div class="section-title fade-in">
+          <span class="eyebrow-pill" data-i18n="teamBadge">পরিচালনা পর্ষদ</span>
           <h2>নেতৃত্বে সম্মানিত ব্যক্তিবর্গ</h2>
         </div>
         <div class="grid grid-3" id="team-grid">
@@ -149,23 +167,23 @@
     </section>
 
     <!-- Corporate Assets Showcase -->
-    <section class="section" style="padding:60px 0;">
+    <section class="section">
       <div class="container">
-        <div class="section-title fade-in" style="margin-bottom:30px;">
-          <span class="section-title-badge">ব্র্যান্ড পরিচিতি</span>
-          <h2>অফিসিয়াল ডকুমেন্টস ও যোগাযোগের মাধ্যম</h2>
+        <div class="section-title fade-in">
+          <span class="eyebrow-pill">ব্র্যান্ড পরিচিতি</span>
+          <h2>অফিসিয়াল ডকুমেন্টস ও ভিজিটিং কার্ড</h2>
         </div>
         <div class="grid grid-2" style="max-width:860px; margin:0 auto;">
-          <div class="fade-in" style="background:#fff; padding:18px; border-radius:10px; border:1px solid var(--border-color); text-align:center;">
-            <h4 style="color:var(--primary); margin-bottom:10px; font-size:1.05rem;">অফিসিয়াল ভিজিটিং কার্ড</h4>
-            <div style="height:260px; overflow:hidden; border-radius:6px; background:#f8fafc; display:flex; align-items:center; justify-content:center;">
+          <div class="fade-in" style="background:var(--surface-tint); padding:20px; border-radius:20px; border:1px solid var(--border-tint); text-align:center;">
+            <h4 style="color:var(--primary-dark); margin-bottom:12px; font-size:1.05rem;">অফিসিয়াল ভিজিটিং কার্ড</h4>
+            <div style="height:260px; overflow:hidden; border-radius:14px; background:#ffffff; display:flex; align-items:center; justify-content:center; padding:10px;">
               <img src="assets/images/brand/visiting-card.webp" alt="Rice Mill Trade Visiting Card" style="max-height:100%; object-fit:contain;">
             </div>
           </div>
 
-          <div class="fade-in" style="background:#fff; padding:18px; border-radius:10px; border:1px solid var(--border-color); text-align:center;">
-            <h4 style="color:var(--primary); margin-bottom:10px; font-size:1.05rem;">অফিসিয়াল প্যাড</h4>
-            <div style="height:260px; overflow:hidden; border-radius:6px; background:#f8fafc; display:flex; align-items:center; justify-content:center;">
+          <div class="fade-in" style="background:var(--surface-tint); padding:20px; border-radius:20px; border:1px solid var(--border-tint); text-align:center;">
+            <h4 style="color:var(--primary-dark); margin-bottom:12px; font-size:1.05rem;">অফিসিয়াল প্যাড</h4>
+            <div style="height:260px; overflow:hidden; border-radius:14px; background:#ffffff; display:flex; align-items:center; justify-content:center; padding:10px;">
               <img src="assets/images/brand/pad.webp" alt="Rice Mill Trade Official Pad" style="max-height:100%; object-fit:contain;">
             </div>
           </div>
@@ -182,13 +200,19 @@
     </a>
   </div>
 
-  <!-- Footer -->
+  <!-- Deep Navy Footer -->
   <footer class="footer">
+    <div class="container footer-top-bar">
+      <div class="footer-slogan-tag">
+        Rice Mill Trade — <span>Your Reliable Partner in Your Business</span>
+      </div>
+      <div class="social-links-bar"></div>
+    </div>
+
     <div class="container footer-grid">
       <div class="footer-col footer-about">
         <h4>Rice Mill Trade</h4>
         <p>অটো রাইস মিল টেকনোলজি, জেনুইন স্পেয়ার পার্টস, রিকন্ডিশন্ড মেশিনারিজ এবং ইন্ডাস্ট্রিয়াল সোলার সলিউশন।</p>
-        <div class="social-links-bar" style="margin-bottom:14px;"></div>
       </div>
       <div class="footer-col">
         <h4>মেন্যু</h4>

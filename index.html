@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Rice Mill Trade | Your Reliable Partner in Your Business</title>
   <meta name="description" content="রাইস মিল ট্রেড - অটো রাইস মিলের স্পেয়ার পার্টস, নতুন ও পুরাতন মেশিনারী সরবরাহ, ইঞ্জিনিয়ারিং সলিউশন এবং ইন্ডাস্ট্রিজ সোলার প্রজেক্ট।">
   <link rel="icon" type="image/png" href="assets/images/brand/logo.png">
@@ -19,6 +19,11 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://ricemilltrade.com/assets/images/brand/meta-og-image.jpg">
+
+  <!-- Clean Geometric Fonts (Geologica + Hind Siliguri + Roboto) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -61,149 +66,244 @@
 <body>
   <a href="#main-content" class="skip-link">মূল কন্টেন্টে চলে যান</a>
 
-  <!-- Header -->
-  <header class="header">
-    <div class="container navbar">
-      <a href="index.html" class="logo-brand" aria-label="Rice Mill Trade">
-        <img src="assets/images/brand/logo.png" alt="Rice Mill Trade" class="logo-img">
-      </a>
+  <!-- Floating Pill Header -->
+  <div class="header-spacer">
+    <header class="header">
+      <div class="container">
+        <div class="header-pill">
+          <a href="index.html" class="logo-brand" aria-label="Rice Mill Trade">
+            <img src="assets/images/brand/logo.png" alt="Rice Mill Trade — Your Reliable Partner in Your Business" class="logo-img">
+          </a>
 
-      <nav class="nav-menu" id="navMenu">
-        <a href="index.html" class="nav-link active" data-i18n="home">হোম</a>
-        <a href="about.html" class="nav-link" data-i18n="about">আমাদের সম্পর্কে</a>
-        <a href="services.html" class="nav-link" data-i18n="services">সার্ভিসসমূহ</a>
-        <a href="products.html" class="nav-link" data-i18n="products">পণ্য ক্যাটালগ</a>
-        <a href="contact.html" class="nav-link" data-i18n="contact">যোগাযোগ</a>
-      </nav>
+          <nav class="nav-menu" id="navMenu" aria-label="Primary">
+            <a href="index.html" class="nav-link active" aria-current="page" data-i18n="home">হোম</a>
+            <a href="about.html" class="nav-link" data-i18n="about">আমাদের সম্পর্কে</a>
+            <a href="services.html" class="nav-link" data-i18n="services">সার্ভিসসমূহ</a>
+            <a href="products.html" class="nav-link" data-i18n="products">পণ্য ক্যাটালগ</a>
+            <a href="contact.html" class="nav-link" data-i18n="contact">যোগাযোগ</a>
+          </nav>
 
-      <div class="header-actions">
-        <!-- 4 Languages: বাংলা, English, 中文, Türkçe -->
-        <div class="lang-switcher" aria-label="Language Selector">
-          <button class="lang-btn active" data-lang="bn">বাং</button>
-          <button class="lang-btn" data-lang="en">EN</button>
-          <button class="lang-btn" data-lang="zh">中</button>
-          <button class="lang-btn" data-lang="tr">TR</button>
+          <div class="header-actions">
+            <div class="lang-switcher" aria-label="Language Selector">
+              <button class="lang-btn active" data-lang="bn" type="button">বাং</button>
+              <button class="lang-btn" data-lang="en" type="button">EN</button>
+              <button class="lang-btn" data-lang="zh" type="button">中</button>
+              <button class="lang-btn" data-lang="tr" type="button">TR</button>
+            </div>
+            <a href="contact.html#quote" class="btn-nav-quote">
+              <span data-i18n="getQuote">কোটেশন নিন</span>
+              <span class="btn-pill-circle" aria-hidden="true">&rarr;</span>
+            </a>
+            <button class="hamburger" id="hamburger" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navMenu">
+              <span></span><span></span><span></span>
+            </button>
+          </div>
         </div>
-        <a href="contact.html#quote" class="btn-nav-quote" data-i18n="getQuote">কোটেশন নিন</a>
-        <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
-          <span></span><span></span><span></span>
-        </button>
       </div>
-    </div>
-  </header>
+    </header>
+  </div>
+  <div class="nav-backdrop" id="navBackdrop"></div>
 
   <main id="main-content">
-    <!-- Clean Hero Slider Section (5 AI Images + Slide #3 Video) -->
-    <section class="hero-slider-container" id="heroSlider" aria-label="Hero Carousel">
-      <!-- Slide 1: Modern Auto Rice Mill -->
-      <div class="hero-slide active" style="background-image: url('assets/images/hero/hero-1-ricemill.webp');">
-        <div class="hero-slide-overlay"></div>
-      </div>
-      <!-- Slide 2: Solar Project -->
-      <div class="hero-slide" style="background-image: url('assets/images/hero/hero-2-solar.webp');">
-        <div class="hero-slide-overlay"></div>
-      </div>
-      <!-- Slide 3: Optical Color Sorter with Animated Video -->
-      <div class="hero-slide">
-        <video class="hero-slide-video" autoplay loop muted playsinline poster="assets/images/hero/hero-3-sorter.webp">
-          <source src="assets/videos/hero-sorter-anim.mp4" type="video/mp4">
-        </video>
-        <div class="hero-slide-overlay"></div>
-      </div>
-      <!-- Slide 4: High Pressure Boiler -->
-      <div class="hero-slide" style="background-image: url('assets/images/hero/hero-4-boiler.webp');">
-        <div class="hero-slide-overlay"></div>
-      </div>
-      <!-- Slide 5: Screw Air Compressor -->
-      <div class="hero-slide" style="background-image: url('assets/images/hero/hero-5-compressor.webp');">
-        <div class="hero-slide-overlay"></div>
-      </div>
-
-      <!-- Slide Content (Clean & Spacious) -->
-      <div class="container hero-slide-content">
-        <div class="hero-badge" id="heroSlideBadge">
-          <span>🌾</span> <span>অটো রাইস মিল ও রিনিউয়েবল সোলার এনার্জি</span>
+    <!-- Hero Carousel + Blue Gradient Feature Strip -->
+    <div class="hero-wrapper">
+      <section class="hero-slider-container" id="heroSlider" aria-label="Hero Carousel">
+        <!-- Slide 1 (LCP Priority) -->
+        <div class="hero-slide active">
+          <img src="assets/images/hero/hero-1-ricemill.webp" alt="Modern Auto Rice Mill Plant" fetchpriority="high" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1;">
+          <div class="hero-slide-overlay"></div>
         </div>
-        <h1 id="heroSlideTitle" style="font-size:2.8rem; font-weight:800; line-height:1.2; margin-bottom:16px;">
-          আপনার ব্যবসায় <span>বিশ্বস্ত সহযোগী</span>
-        </h1>
-        <p id="heroSlideDesc" style="font-size:1.1rem; color:#e2e8f0; line-height:1.6; margin-bottom:28px; max-width:640px;">
-          অটো রাইস মিলের জেনুইন স্পেয়ার পার্টস, নতুন ও পুরাতন মেশিনারী সরবরাহ এবং ইন্ডাস্ট্রিয়াল সোলার পাওয়ার সলিউশন।
-        </p>
-
-        <div class="hero-btns" style="margin-bottom:35px;">
-          <a href="products.html" class="btn btn-secondary">📦 পণ্য ক্যাটালগ</a>
-          <a href="https://wa.me/8801348249343?text=Hello%20Rice%20Mill%20Trade,%20I%20would%20like%20to%20inquire%20about%20your%20services%20and%20machinery." target="_blank" rel="noopener" class="btn btn-whatsapp">
-            <span>💬 হোয়াটসঅ্যাপে চ্যাট</span>
-          </a>
+        <!-- Slide 2 -->
+        <div class="hero-slide">
+          <img src="assets/images/hero/hero-2-solar.webp" alt="Industrial Solar Power Rooftop Project" fetchpriority="low" loading="lazy" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1;">
+          <div class="hero-slide-overlay"></div>
+        </div>
+        <!-- Slide 3: Optical Automation with Animated Video -->
+        <div class="hero-slide">
+          <video class="hero-slide-video" autoplay loop muted playsinline poster="assets/images/hero/hero-3-sorter.webp">
+            <source src="assets/videos/hero-sorter-anim.mp4" type="video/mp4">
+          </video>
+          <div class="hero-slide-overlay"></div>
+        </div>
+        <!-- Slide 4 -->
+        <div class="hero-slide">
+          <img src="assets/images/hero/hero-4-boiler.webp" alt="Boiler & Steam Piping Engineering" fetchpriority="low" loading="lazy" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1;">
+          <div class="hero-slide-overlay"></div>
+        </div>
+        <!-- Slide 5 -->
+        <div class="hero-slide">
+          <img src="assets/images/hero/hero-5-compressor.webp" alt="Industrial Screw Air Compressor Systems" fetchpriority="low" loading="lazy" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1;">
+          <div class="hero-slide-overlay"></div>
         </div>
 
-        <div class="hero-trust-bar" style="padding-top:18px;">
-          <div class="hero-stat">
-            <h3>১৫+</h3>
-            <p>বছরের অভিজ্ঞতা</p>
+        <!-- Crisp Left-Aligned Content Stack -->
+        <div class="container hero-slide-content">
+          <div class="hero-pill-badge" id="heroSlideBadge">অটো রাইস মিল • ইঞ্জিনিয়ারিং ও স্পেয়ার্স</div>
+          <h1 id="heroSlideTitle">আপনার ব্যবসায় বিশ্বস্ত সহযোগী</h1>
+          <div class="hero-slogan-line">Your Reliable Partner in Your Business</div>
+          <p id="heroSlideDesc">জেনুইন স্পেয়ার পার্টস, মেশিনারিজ ও ইন্ডাস্ট্রিয়াল সোলার সমাধান।</p>
+
+          <div class="hero-action-row">
+            <div class="hero-trust-pill">
+              <div class="hero-trust-icon" aria-hidden="true">★</div>
+              <div class="hero-trust-text">
+                <strong>১৫+ বছর • ৫০০+ প্রজেক্ট</strong>
+                <span>১০০% অরিজিনাল পার্টস গ্যারান্টি</span>
+              </div>
+            </div>
+
+            <a href="products.html" class="btn-pill-cta btn-pill-red">
+              <span data-i18n="products">পণ্য ক্যাটালগ</span>
+              <span class="btn-pill-circle" aria-hidden="true">&rarr;</span>
+            </a>
+
+            <a href="https://wa.me/8801348249343?text=Hello%20Rice%20Mill%20Trade,%20I%20would%20like%20to%20inquire%20about%20your%20services%20and%20machinery." target="_blank" rel="noopener" class="btn btn-whatsapp">
+              <span>💬 হোয়াটসঅ্যাপ</span>
+            </a>
           </div>
-          <div class="hero-stat">
-            <h3>৫০০+</h3>
-            <p>সফল প্রজেক্ট</p>
+        </div>
+
+        <!-- Slider Controls -->
+        <button class="slider-arrow-btn slider-prev-btn" id="sliderPrev" type="button" aria-label="Previous Slide">&#10094;</button>
+        <button class="slider-arrow-btn slider-next-btn" id="sliderNext" type="button" aria-label="Next Slide">&#10095;</button>
+        <div class="slider-dots-container" id="sliderDots"></div>
+      </section>
+
+      <!-- FluxAiris Blue Gradient Feature Strip -->
+      <section class="hero-feature-strip" aria-label="Key Guarantees">
+        <div class="container">
+          <div class="feature-strip-grid">
+            <div class="feature-strip-item">
+              <div class="feature-strip-icon" aria-hidden="true">⚙️</div>
+              <span data-i18n="strip1">১০০% জেনুইন পার্টস</span>
+            </div>
+            <div class="feature-strip-item">
+              <div class="feature-strip-icon" aria-hidden="true">🚚</div>
+              <span data-i18n="strip2">২৪ ঘণ্টায় ডেলিভারি</span>
+            </div>
+            <div class="feature-strip-item">
+              <div class="feature-strip-icon" aria-hidden="true">🛠️</div>
+              <span data-i18n="strip3">দক্ষ ইঞ্জিনিয়ারিং টিম</span>
+            </div>
+            <div class="feature-strip-item">
+              <div class="feature-strip-icon" aria-hidden="true">📞</div>
+              <span data-i18n="strip4">২৪/৭ জরুরি সাপোর্ট</span>
+            </div>
           </div>
-          <div class="hero-stat">
-            <h3>১০০%</h3>
-            <p>জেনুইন পার্টস</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- About Brand Split Section (FluxAiris Asymmetric Cutout Style) -->
+    <section class="section">
+      <div class="container">
+        <div class="about-split">
+          <div class="about-media-wrap fade-in">
+            <img src="assets/images/hero/about-banner.webp" alt="Industrial Rice Mill Engineering & Precision Spares" class="about-media-img" loading="lazy">
+            <div class="about-logo-float">
+              <img src="assets/images/brand/logo.png" alt="Rice Mill Trade Official Logo" loading="lazy">
+              <span>Your Reliable Partner in Your Business</span>
+            </div>
           </div>
-          <div class="hero-stat">
-            <h3>২৪/৭</h3>
-            <p>অন-কল সাপোর্ট</p>
+
+          <div class="about-text-col fade-in">
+            <span class="eyebrow-pill" data-i18n="aboutBadge">আমাদের সম্পর্কে</span>
+            <h2 data-i18n="aboutHeading">অটো রাইস মিলের পূর্ণাঙ্গ পার্টস ও প্রযুক্তি সমাধান</h2>
+            <p data-i18n="aboutCopy">অরিজিনাল স্পেয়ার পার্টস, মেশিনারিজ ও ইন্ডাস্ট্রিয়াল সোলার পাওয়ার সলিউশনে বাংলাদেশের বিশ্বস্ত প্রতিষ্ঠান।</p>
+            <ul class="bullet-dots-list">
+              <li data-i18n="aboutB1">সরাসরি আমদানিকৃত অরিজিনাল পার্টস</li>
+              <li data-i18n="aboutB2">ব্রেকডাউন জিরো রাখতে দ্রুত সাপোর্ট</li>
+              <li data-i18n="aboutB3">ঢাকা ও মানিকগঞ্জ থেকে সরাসরি ডেলিভারি</li>
+            </ul>
+            <a href="about.html" class="btn-pill-cta">
+              <span data-i18n="learnMore">আমাদের সম্পর্কে জানুন</span>
+              <span class="btn-pill-circle" aria-hidden="true">&rarr;</span>
+            </a>
           </div>
         </div>
       </div>
-
-      <!-- Controls -->
-      <button class="slider-arrow-btn slider-prev-btn" id="sliderPrev" aria-label="Previous Slide">&#10094;</button>
-      <button class="slider-arrow-btn slider-next-btn" id="sliderNext" aria-label="Next Slide">&#10095;</button>
-      <div class="slider-dots-container" id="sliderDots"></div>
     </section>
 
-    <!-- Services Overview (Clean Grid) -->
-    <section class="section" style="padding:60px 0;">
+    <!-- Core Engineering Services (FluxAiris 3-Column Card Grid + Stat Badges) -->
+    <section class="section section-tint">
       <div class="container">
-        <div class="section-title fade-in" style="margin-bottom:35px;">
-          <span class="section-title-badge">সেবাসমূহ</span>
-          <h2>আমাদের মূল ইঞ্জিনিয়ারিং সার্ভিস</h2>
+        <div class="section-header-split fade-in">
+          <div class="section-header-left">
+            <span class="eyebrow-pill" data-i18n="servicesBadge">সেবাসমূহ</span>
+            <h2 data-i18n="servicesHeading">ইঞ্জিনিয়ারিং ও সোলার সলিউশন</h2>
+          </div>
+          <div class="section-header-right">
+            <p data-i18n="servicesIntro">রাইস মিল সেটআপ থেকে সোলার পাওয়ার ও জরুরি মেইনটেন্যান্স — এক ছাদের নিচে সব সেবা।</p>
+            <div class="stat-pills-row">
+              <div class="stat-badge-box is-blue">
+                <strong>৫০০+</strong>
+                <span data-i18n="statProjects">সফল প্রজেক্ট</span>
+              </div>
+              <div class="stat-badge-box is-red">
+                <strong>১৫+</strong>
+                <span data-i18n="statYears">বছরের অভিজ্ঞতা</span>
+              </div>
+            </div>
+          </div>
         </div>
+
         <div class="grid grid-3" id="services-grid">
           <!-- Dynamically populated from data/services.json -->
         </div>
       </div>
     </section>
 
-    <!-- Featured Products Grid (Clean Cards) -->
-    <section class="section section-alt" style="padding:60px 0;">
+    <!-- Featured Products Grid (Original Product Images Preserved) -->
+    <section class="section">
       <div class="container">
-        <div class="section-title fade-in" style="margin-bottom:35px;">
-          <span class="section-title-badge">প্রোডাক্টস</span>
-          <h2>পপুলার স্পেয়ার পার্টস ও মেশিনারিজ</h2>
+        <div class="section-title fade-in">
+          <span class="eyebrow-pill" data-i18n="productsBadge">প্রোডাক্ট ক্যাটালগ</span>
+          <h2 data-i18n="productsHeading">জনপ্রিয় স্পেয়ার পার্টস ও মেশিনারিজ</h2>
         </div>
         <div class="grid grid-4" id="featured-products-grid">
-          <!-- Dynamically populated with hidePrice logic -->
+          <!-- Dynamically populated from data/products.json -->
         </div>
-        <div style="text-align: center; margin-top: 32px;">
-          <a href="products.html" class="btn btn-primary" style="padding: 12px 28px;">
-            <span>🔍 সম্পূর্ণ ৩৭+ পণ্য ক্যাটালগ দেখুন →</span>
+        <div style="text-align: center; margin-top: 36px;">
+          <a href="products.html" class="btn-pill-cta btn-pill-red">
+            <span data-i18n="viewAllCatalog">সম্পূর্ণ ৩৭+ পণ্য ক্যাটালগ দেখুন</span>
+            <span class="btn-pill-circle" aria-hidden="true">&rarr;</span>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- Video Showcase (Compact & Clean) -->
-    <section class="section" style="background:#0f172a; color:#fff; padding:60px 0;">
+    <!-- Dark Navy Promise Cards + Live Project Video Showcase -->
+    <section class="dark-showcase-section">
       <div class="container">
-        <div class="section-title fade-in" style="margin-bottom:25px;">
-          <span class="section-title-badge" style="background:rgba(255,255,255,0.1); color:#fbd38d;">লাইভ প্রজেক্ট ভিডিও</span>
-          <h2 style="color:#ffffff;">পারবয়লিং ও মেগা রাইস মিল প্রজেক্ট</h2>
+        <div class="section-title fade-in" style="margin-bottom: 36px;">
+          <span class="eyebrow-pill" data-i18n="whyBadge">কেন রাইস মিল ট্রেড</span>
+          <h2 data-i18n="whyHeading">নিরবচ্ছিন্ন উৎপাদনের বিশ্বস্ত নিশ্চয়তা</h2>
         </div>
+
+        <div class="promise-cards-grid">
+          <article class="promise-card fade-in">
+            <span class="promise-check-badge" aria-hidden="true">✓</span>
+            <h3 data-i18n="promise1Title">অরিজিনাল পার্টস গ্যারান্টি</h3>
+            <p data-i18n="promise1Copy">বয়লার, কম্প্রেসর ও পলিশারের শতভাগ যাচাইকৃত জেনুইন স্পেয়ার পার্টস।</p>
+          </article>
+          <article class="promise-card fade-in">
+            <span class="promise-check-badge" aria-hidden="true">✓</span>
+            <h3 data-i18n="promise2Title">দক্ষ ইঞ্জিনিয়ারিং সাপোর্ট</h3>
+            <p data-i18n="promise2Copy">প্ল্যান্ট ডিজাইন, সোলার অডিট ও অন-সাইট টেকনিক্যাল সমাধান।</p>
+          </article>
+          <article class="promise-card fade-in">
+            <span class="promise-check-badge" aria-hidden="true">✓</span>
+            <h3 data-i18n="promise3Title">২৪/৭ দ্রুত ডেলিভারি</h3>
+            <p data-i18n="promise3Copy">জরুরি মুহূর্তে সারা দেশে দ্রুত কুরিয়ার ও ট্রান্সপোর্ট সুবিধা।</p>
+          </article>
+        </div>
+
+        <div class="section-title fade-in" style="margin-bottom: 24px;">
+          <h2 style="font-size: clamp(1.35rem, 1rem + 1vw, 1.9rem);" data-i18n="videoHeading">লাইভ পারবয়লিং ও মেগা রাইস মিল প্রজেক্ট</h2>
+        </div>
+
         <div class="video-container fade-in">
-          <video controls preload="metadata" poster="assets/images/hero/hero-1-ricemill.webp">
+          <video controls preload="none" poster="assets/images/hero/hero-1-ricemill.webp">
             <source src="assets/videos/Parbolling_Project.mp4" type="video/mp4">
             ভিডিও প্লেয়ারটি সাপোর্ট করছে না।
           </video>
@@ -211,12 +311,12 @@
       </div>
     </section>
 
-    <!-- Downloadable Price Lists -->
-    <section class="section" style="padding:60px 0;">
+    <!-- Downloadable PDF Catalogs (Unchanged 6 PDFs) -->
+    <section class="section">
       <div class="container">
-        <div class="section-title fade-in" style="margin-bottom:30px;">
-          <span class="section-title-badge">ডাউনলোড</span>
-          <h2>অফিসিয়াল পিডিএফ ক্যাটালগ ও মূল্যতালিকা</h2>
+        <div class="section-title fade-in">
+          <span class="eyebrow-pill" data-i18n="brochures">ডাউনলোড</span>
+          <h2 data-i18n="catalogsHeading">অফিসিয়াল পিডিএফ ক্যাটালগ ও মূল্যতালিকা</h2>
         </div>
         <div class="grid grid-2" id="brochures-list">
           <!-- Populated dynamically -->
@@ -224,52 +324,84 @@
       </div>
     </section>
 
-    <!-- Leadership Team (Crisp Portraits) -->
-    <section class="section section-alt" style="padding:60px 0;">
+    <!-- Leadership Team -->
+    <section class="section section-tint">
       <div class="container">
-        <div class="section-title fade-in" style="margin-bottom:35px;">
-          <span class="section-title-badge">পরিচালনা পর্ষদ</span>
-          <h2>নেতৃত্বে আছেন যারা</h2>
+        <div class="section-title fade-in">
+          <span class="eyebrow-pill" data-i18n="teamBadge">পরিচালনা পর্ষদ</span>
+          <h2 data-i18n="teamHeading">নেতৃত্বে আছেন যারা</h2>
         </div>
         <div class="grid grid-3" id="team-grid">
-          <!-- Dynamically populated: Rezaul Karim, MD. Amirul Islam, Md. Helal Miah -->
+          <!-- Dynamically populated -->
         </div>
       </div>
     </section>
 
-    <!-- Contact & Dual Office Map -->
-    <section class="section" style="padding:60px 0;">
+    <!-- FluxAiris Quick B2B Estimate Split Card -->
+    <section class="section" id="quote">
       <div class="container">
-        <div class="section-title fade-in" style="margin-bottom:35px;">
-          <span class="section-title-badge">যোগাযোগ</span>
-          <h2>অফিস ঠিকানা ও গুগল ম্যাপ</h2>
+        <div class="estimate-split-card fade-in">
+          <div class="estimate-photo-wrap">
+            <img src="assets/images/hero/estimate-banner.webp" alt="Rice Mill Engineering Inspection" loading="lazy">
+          </div>
+
+          <div class="estimate-form-panel">
+            <span class="eyebrow-pill" data-i18n="quoteBadge">দ্রুত কোটেশন</span>
+            <h3 data-i18n="quoteHeading">বিনামূল্যে কোটেশন ও পরামর্শ নিন</h3>
+            <p data-i18n="quoteIntro">পার্টসের নাম বা চাহিদা লিখে পাঠান — সরাসরি আমাদের টিমের সাথে হোয়াটসঅ্যাপে যুক্ত হবেন।</p>
+
+            <form id="b2bQuoteForm">
+              <div class="form-grid-2">
+                <input type="text" name="clientName" class="pill-input" placeholder="আপনার নাম *" required>
+                <input type="tel" name="clientPhone" class="pill-input" placeholder="মোবাইল নম্বর *" required>
+              </div>
+              <div class="form-group">
+                <input type="text" name="millName" class="pill-input" placeholder="অটো রাইস মিলের নাম">
+              </div>
+              <div class="form-group">
+                <textarea name="notes" rows="3" class="pill-input" placeholder="প্রয়োজনীয় স্পেয়ার পার্টস বা মেশিনের বিবরণ..."></textarea>
+              </div>
+              <button type="submit" class="btn-pill-cta">
+                <span data-i18n="sendWaQuote">হোয়াটসঅ্যাপে পাঠান</span>
+                <span class="btn-pill-circle" aria-hidden="true">&rarr;</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dual Office Maps -->
+    <section class="section" style="padding-top: 10px;">
+      <div class="container">
+        <div class="section-title fade-in" style="margin-bottom: 32px;">
+          <span class="eyebrow-pill" data-i18n="contact">যোগাযোগ</span>
+          <h2 data-i18n="mapHeading">অফিস ঠিকানা ও গুগল ম্যাপ</h2>
         </div>
 
         <div class="grid grid-2">
-          <!-- Dhaka Main Office -->
           <div class="office-card fade-in">
             <div class="office-body">
               <div class="office-header">
-                <h3 class="office-title">ঢাকা প্রধান কার্যালয়</h3>
+                <h3 class="office-title" data-i18n="officeDhaka">ঢাকা প্রধান কার্যালয়</h3>
                 <span class="office-badge">হেড অফিস</span>
               </div>
-              <p style="font-size:0.9rem; color:#475569; margin-bottom:8px;">📍 প্রতীক্ষা (৪র্থ তলা), বাড়ি #১৩, রোড #১০, নিকুঞ্জ-২, খিলক্ষেত, ঢাকা-১২২৯</p>
-              <p style="font-size:0.9rem; color:#475569;">📞 01348249343 | ✉️ ricemilltrade@gmail.com</p>
+              <p style="font-size:0.9rem; color:var(--text-body); margin-bottom:6px;">📍 প্রতীক্ষা (৪র্থ তলা), বাড়ি #১৩, রোড #১০, নিকুঞ্জ-২, খিলক্ষেত, ঢাকা-১২২৯</p>
+              <p style="font-size:0.9rem; color:var(--primary-dark); font-weight:600;">📞 01348249343 | ✉️ ricemilltrade@gmail.com</p>
             </div>
             <iframe class="office-map-frame" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3650.089851610477!2d90.41724207593257!3d23.815383586274478!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c70014631317%3A0xe54fb797c27076ec!2sNikunja-2%2C%20Dhaka%201229!5e0!3m2!1sen!2sbd!4v1710000000000!5m2!1sen!2sbd" loading="lazy" title="Dhaka Office Google Map"></iframe>
           </div>
 
-          <!-- Manikganj Branch Office -->
           <div class="office-card fade-in">
             <div class="office-body">
               <div class="office-header">
-                <h3 class="office-title">মানিকগঞ্জ শাখা অফিস</h3>
+                <h3 class="office-title" data-i18n="officeManikganj">মানিকগঞ্জ শাখা অফিস</h3>
                 <span class="office-badge">শাখা কার্যালয়</span>
               </div>
-              <p style="font-size:0.9rem; color:#475569; margin-bottom:8px;">📍 ১: ৪৭/১, আউতপাড়া, বেতিলা, মানিকগঞ্জ সদর, মানিকগঞ্জ</p>
-              <p style="font-size:0.9rem; color:#475569;">📞 01348249343 | 💬 01348249343</p>
+              <p style="font-size:0.9rem; color:var(--text-body); margin-bottom:6px;">📍 ১: ৪৭/১, আউতপাড়া, বেতিলা, মানিকগঞ্জ সদর, মানিকগঞ্জ</p>
+              <p style="font-size:0.9rem; color:var(--primary-dark); font-weight:600;">📞 01348249343 | 💬 WhatsApp: +880 1348-249343</p>
             </div>
-            <iframe class="office-map-frame" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14603.208571064562!2d89.98822003889158!3d23.861184976722822!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39fe15bb7c0c1b75%3A0x63158c3dbcb7609a!2sBetila%2C%20Manikganj!5e0!3m2!1sen!2sbd!4v1710000000000!5m2!1sen!2sbd" loading="lazy" title="Manikganj Office Google Map"></iframe>
+            <iframe class="office-map-frame" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14603.208571064562!2d89.98822003889158!3d23.861184976722822!2m3!1f0!2f0!3f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39fe15bb7c0c1b75%3A0x63158c3dbcb7609a!2sBetila%2C%20Manikganj!5e0!3m2!1sen!2sbd!4v1710000000000!5m2!1sen!2sbd" loading="lazy" title="Manikganj Office Google Map"></iframe>
           </div>
         </div>
       </div>
@@ -281,7 +413,7 @@
     <div class="modal-box">
       <div class="modal-header">
         <h3 id="modalProductTitle">পণ্যের বিস্তারিত</h3>
-        <button class="modal-close" id="modalCloseBtn" aria-label="Close Modal">&times;</button>
+        <button class="modal-close" id="modalCloseBtn" type="button" aria-label="Close Modal">&times;</button>
       </div>
       <div class="modal-body">
         <div class="modal-grid">
@@ -310,13 +442,19 @@
     </a>
   </div>
 
-  <!-- Clean Footer -->
+  <!-- Deep Navy Footer -->
   <footer class="footer">
+    <div class="container footer-top-bar">
+      <div class="footer-slogan-tag">
+        Rice Mill Trade — <span>Your Reliable Partner in Your Business</span>
+      </div>
+      <div class="social-links-bar"></div>
+    </div>
+
     <div class="container footer-grid">
       <div class="footer-col footer-about">
         <h4>Rice Mill Trade</h4>
         <p>অটো রাইস মিল টেকনোলজি, জেনুইন স্পেয়ার পার্টস, রিকন্ডিশন্ড মেশিনারিজ এবং ইন্ডাস্ট্রিয়াল সোলার সলিউশন।</p>
-        <div class="social-links-bar" style="margin-bottom:14px;"></div>
       </div>
       <div class="footer-col">
         <h4>মেন্যু</h4>

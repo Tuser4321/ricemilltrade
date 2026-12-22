@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>পণ্য ক্যাটালগ ও স্পেয়ার পার্টস | Rice Mill Trade</title>
   <meta name="description" content="রাইস মিল ট্রেডের সম্পূর্ণ পণ্য ক্যাটালগ - বয়লার, স্ক্রু কম্প্রেসর, সিল্কি পলিশার, হোয়াইটনার স্টোন, ম্যাগনেট ও ইলেকট্রিক্যাল পার্টস।">
   <link rel="icon" type="image/png" href="assets/images/brand/logo.png">
@@ -16,10 +16,13 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://ricemilltrade.com/assets/images/brand/meta-og-image.jpg">
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
   <link rel="canonical" href="https://ricemilltrade.com/products.html">
-  <!-- JSON-LD Structured Data for Google Search -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -57,40 +60,47 @@
 <body>
   <a href="#main-content" class="skip-link">মূল কন্টেন্টে চলে যান</a>
 
-  <!-- Header -->
-  <header class="header">
-    <div class="container navbar">
-      <a href="index.html" class="logo-brand" aria-label="Rice Mill Trade">
-        <img src="assets/images/brand/logo.png" alt="Rice Mill Trade" class="logo-img">
-      </a>
+  <!-- Floating Pill Header -->
+  <div class="header-spacer">
+    <header class="header">
+      <div class="container">
+        <div class="header-pill">
+          <a href="index.html" class="logo-brand" aria-label="Rice Mill Trade">
+            <img src="assets/images/brand/logo.png" alt="Rice Mill Trade — Your Reliable Partner in Your Business" class="logo-img">
+          </a>
 
-      <nav class="nav-menu" id="navMenu">
-        <a href="index.html" class="nav-link" data-i18n="home">হোম</a>
-        <a href="about.html" class="nav-link" data-i18n="about">আমাদের সম্পর্কে</a>
-        <a href="services.html" class="nav-link" data-i18n="services">সার্ভিসসমূহ</a>
-        <a href="products.html" class="nav-link active" data-i18n="products">পণ্য ক্যাটালগ</a>
-        <a href="contact.html" class="nav-link" data-i18n="contact">যোগাযোগ</a>
-      </nav>
+          <nav class="nav-menu" id="navMenu" aria-label="Primary">
+            <a href="index.html" class="nav-link" data-i18n="home">হোম</a>
+            <a href="about.html" class="nav-link" data-i18n="about">আমাদের সম্পর্কে</a>
+            <a href="services.html" class="nav-link" data-i18n="services">সার্ভিসসমূহ</a>
+            <a href="products.html" class="nav-link active" aria-current="page" data-i18n="products">পণ্য ক্যাটালগ</a>
+            <a href="contact.html" class="nav-link" data-i18n="contact">যোগাযোগ</a>
+          </nav>
 
-      <div class="header-actions">
-        <!-- 4 Languages: বাংলা, English, 中文, Türkçe -->
-        <div class="lang-switcher" aria-label="Language Selector">
-          <button class="lang-btn active" data-lang="bn">বাং</button>
-          <button class="lang-btn" data-lang="en">EN</button>
-          <button class="lang-btn" data-lang="zh">中</button>
-          <button class="lang-btn" data-lang="tr">TR</button>
+          <div class="header-actions">
+            <div class="lang-switcher" aria-label="Language Selector">
+              <button class="lang-btn active" data-lang="bn" type="button">বাং</button>
+              <button class="lang-btn" data-lang="en" type="button">EN</button>
+              <button class="lang-btn" data-lang="zh" type="button">中</button>
+              <button class="lang-btn" data-lang="tr" type="button">TR</button>
+            </div>
+            <a href="contact.html#quote" class="btn-nav-quote">
+              <span data-i18n="getQuote">কোটেশন নিন</span>
+              <span class="btn-pill-circle" aria-hidden="true">&rarr;</span>
+            </a>
+            <button class="hamburger" id="hamburger" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navMenu">
+              <span></span><span></span><span></span>
+            </button>
+          </div>
         </div>
-        <a href="contact.html#quote" class="btn-nav-quote" data-i18n="getQuote">কোটেশন নিন</a>
-        <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
-          <span></span><span></span><span></span>
-        </button>
       </div>
-    </div>
-  </header>
+    </header>
+  </div>
+  <div class="nav-backdrop" id="navBackdrop"></div>
 
   <main id="main-content">
-    <section class="page-header">
-      <div class="container page-header-content">
+    <section class="page-header" style="background-image: linear-gradient(90deg, rgba(4, 34, 72, 0.95) 0%, rgba(4, 34, 72, 0.80) 55%, rgba(3, 76, 170, 0.65) 100%), url('assets/images/hero/hero-4-boiler.webp');">
+      <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="index.html">হোম</a>
           <span>/</span>
@@ -101,46 +111,45 @@
       </div>
     </section>
 
-    <!-- Controls -->
-    <section class="section" style="padding-top:35px; padding-bottom:30px;">
+    <!-- Controls & Catalog Grid -->
+    <section class="section" style="padding-top:38px;">
       <div class="container">
         <div class="catalog-controls">
           <div class="search-wrapper">
-            <input type="text" id="catalogSearchInput" class="search-input" placeholder="প্রোডাক্টের নাম বা মডেল খুঁজুন..." aria-label="Search Catalog">
-            <span class="search-icon">🔍</span>
+            <input type="text" id="catalogSearchInput" class="search-input" placeholder="প্রোডাক্টের নাম বা মডেল খুঁজুন..." data-i18n-placeholder="searchPlaceholder" aria-label="Search Catalog">
+            <span class="search-icon" aria-hidden="true">🔍</span>
           </div>
 
           <div class="category-pills" role="tablist">
-            <button class="filter-btn active" data-category="all">সকল পণ্য</button>
-            <button class="filter-btn" data-category="boiler">বয়লার ও স্টিম</button>
-            <button class="filter-btn" data-category="compressor">স্ক্রু কম্প্রেসর</button>
-            <button class="filter-btn" data-category="milling">মিলিং ও পলিশার</button>
-            <button class="filter-btn" data-category="electrical">ইলেকট্রিক্যাল</button>
-            <button class="filter-btn" data-category="magnets">ম্যাগনেট ও ফিল্টার</button>
-            <button class="filter-btn" data-category="pumps">পাম্প ও ভাল্ব</button>
-            <button class="filter-btn" data-category="ventilation">ভেন্টিলেশন ফ্যান</button>
-            <button class="filter-btn" data-category="spares">ইঞ্জিন পার্টস</button>
+            <button class="filter-btn active" data-category="all" type="button" data-i18n="allCats">সকল পণ্য</button>
+            <button class="filter-btn" data-category="boiler" type="button" data-i18n="boiler">বয়লার ও স্টিম</button>
+            <button class="filter-btn" data-category="compressor" type="button" data-i18n="compressor">স্ক্রু কম্প্রেসর</button>
+            <button class="filter-btn" data-category="milling" type="button" data-i18n="milling">মিলিং ও পলিশার</button>
+            <button class="filter-btn" data-category="electrical" type="button" data-i18n="electrical">ইলেকট্রিক্যাল</button>
+            <button class="filter-btn" data-category="magnets" type="button" data-i18n="magnets">ম্যাগনেট ও ফিল্টার</button>
+            <button class="filter-btn" data-category="pumps" type="button" data-i18n="pumps">পাম্প ও ভাল্ব</button>
+            <button class="filter-btn" data-category="ventilation" type="button" data-i18n="ventilation">ভেন্টিলেশন ফ্যান</button>
+            <button class="filter-btn" data-category="spares" type="button" data-i18n="spares">ইঞ্জিন পার্টস</button>
           </div>
 
-          <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border-color); padding-top:12px; font-size:0.86rem; color:var(--text-muted);">
-            <span id="product-count-display">লোড হচ্ছে...</span>
-            <span>💡 যেকোনো পণ্যের দাম জানতে সরাসরি হোয়াটসঅ্যাপ বাটনে চাপুন</span>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-top:1px solid var(--border-tint); padding-top:12px; font-size:0.86rem; color:var(--text-body);">
+            <span id="product-count-display" style="font-weight:600; color:var(--primary-dark);">লোড হচ্ছে...</span>
+            <span>💡 দাম জানতে সরাসরি হোয়াটসঅ্যাপ বাটনে চাপুন বা কল করুন: 01348249343</span>
           </div>
         </div>
 
-        <!-- Products Grid -->
         <div class="grid grid-4" id="products-catalog-grid" aria-live="polite">
           <!-- Dynamically populated -->
         </div>
       </div>
     </section>
 
-    <!-- Brochures Section -->
-    <section class="section section-alt" style="padding:50px 0;">
+    <!-- Brochures Section (Original 6 PDFs Preserved) -->
+    <section class="section section-tint">
       <div class="container">
-        <div class="section-title fade-in" style="margin-bottom:25px;">
-          <span class="section-title-badge">ক্যাটালগ</span>
-          <h2>ডাউনলোডযোগ্য মূল্যতালিকা</h2>
+        <div class="section-title fade-in" style="margin-bottom:28px;">
+          <span class="eyebrow-pill" data-i18n="brochures">ডাউনলোড</span>
+          <h2 data-i18n="catalogsHeading">অফিসিয়াল পিডিএফ ক্যাটালগ ও মূল্যতালিকা</h2>
         </div>
         <div class="grid grid-2" id="brochures-list">
           <!-- Populated dynamically -->
@@ -154,7 +163,7 @@
     <div class="modal-box">
       <div class="modal-header">
         <h3 id="modalProductTitle">পণ্যের বিস্তারিত</h3>
-        <button class="modal-close" id="modalCloseBtn" aria-label="Close Modal">&times;</button>
+        <button class="modal-close" id="modalCloseBtn" type="button" aria-label="Close Modal">&times;</button>
       </div>
       <div class="modal-body">
         <div class="modal-grid">
@@ -183,13 +192,19 @@
     </a>
   </div>
 
-  <!-- Footer -->
+  <!-- Deep Navy Footer -->
   <footer class="footer">
+    <div class="container footer-top-bar">
+      <div class="footer-slogan-tag">
+        Rice Mill Trade — <span>Your Reliable Partner in Your Business</span>
+      </div>
+      <div class="social-links-bar"></div>
+    </div>
+
     <div class="container footer-grid">
       <div class="footer-col footer-about">
         <h4>Rice Mill Trade</h4>
         <p>অটো রাইস মিল টেকনোলজি, জেনুইন স্পেয়ার পার্টস, রিকন্ডিশন্ড মেশিনারিজ এবং ইন্ডাস্ট্রিয়াল সোলার সলিউশন।</p>
-        <div class="social-links-bar" style="margin-bottom:14px;"></div>
       </div>
       <div class="footer-col">
         <h4>মেন্যু</h4>

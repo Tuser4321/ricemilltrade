@@ -49,8 +49,44 @@ const RMT_APP = (() => {
       modalClose: "বন্ধ",
       officeDhaka: "ঢাকা প্রধান কার্যালয়",
       officeManikganj: "মানিকগঞ্জ শাখা",
-      callForPrice: "কোটেশনের জন্য যোগাযোগ",
-      priceLabel: "মূল্য:"
+      callForPrice: "মূল্য জানতে কল করুন:",
+      priceLabel: "মূল্য:",
+      slogan: "আপনার ব্যবসায় বিশ্বস্ত সহযোগী",
+      strip1: "১০০% জেনুইন পার্টস",
+      strip2: "২৪ ঘণ্টায় ডেলিভারি",
+      strip3: "দক্ষ ইঞ্জিনিয়ারিং টিম",
+      strip4: "২৪/৭ জরুরি সাপোর্ট",
+      aboutBadge: "আমাদের সম্পর্কে",
+      aboutHeading: "অটো রাইস মিলের পূর্ণাঙ্গ পার্টস ও প্রযুক্তি সমাধান",
+      aboutCopy: "অরিজিনাল স্পেয়ার পার্টস, মেশিনারিজ ও ইন্ডাস্ট্রিয়াল সোলার পাওয়ার সলিউশনে বাংলাদেশের বিশ্বস্ত প্রতিষ্ঠান।",
+      aboutB1: "সরাসরি আমদানিকৃত অরিজিনাল পার্টস",
+      aboutB2: "ব্রেকডাউন জিরো রাখতে দ্রুত সাপোর্ট",
+      aboutB3: "ঢাকা ও মানিকগঞ্জ থেকে সরাসরি ডেলিভারি",
+      learnMore: "আমাদের সম্পর্কে জানুন",
+      servicesBadge: "সেবাসমূহ",
+      servicesHeading: "ইঞ্জিনিয়ারিং ও সোলার সলিউশন",
+      servicesIntro: "রাইস মিল সেটআপ থেকে সোলার পাওয়ার ও জরুরি মেইনটেন্যান্স — এক ছাদের নিচে সব সেবা।",
+      statProjects: "সফল প্রজেক্ট",
+      statYears: "বছরের অভিজ্ঞতা",
+      productsBadge: "প্রোডাক্ট ক্যাটালগ",
+      productsHeading: "জনপ্রিয় স্পেয়ার পার্টস ও মেশিনারিজ",
+      viewAllCatalog: "সম্পূর্ণ ৩৭+ পণ্য ক্যাটালগ দেখুন",
+      whyBadge: "কেন রাইস মিল ট্রেড",
+      whyHeading: "নিরবচ্ছিন্ন উৎপাদনের বিশ্বস্ত নিশ্চয়তা",
+      promise1Title: "অরিজিনাল পার্টস গ্যারান্টি",
+      promise1Copy: "বয়লার, কম্প্রেসর ও পলিশারের শতভাগ যাচাইকৃত জেনুইন স্পেয়ার পার্টস।",
+      promise2Title: "দক্ষ ইঞ্জিনিয়ারিং সাপোর্ট",
+      promise2Copy: "প্ল্যান্ট ডিজাইন, সোলার অডিট ও অন-সাইট টেকনিক্যাল সমাধান।",
+      promise3Title: "২৪/৭ দ্রুত ডেলিভারি",
+      promise3Copy: "জরুরি মুহূর্তে সারা দেশে দ্রুত কুরিয়ার ও ট্রান্সপোর্ট সুবিধা।",
+      videoHeading: "লাইভ পারবয়লিং ও মেগা রাইস মিল প্রজেক্ট",
+      catalogsHeading: "অফিসিয়াল পিডিএফ ক্যাটালগ ও মূল্যতালিকা",
+      teamBadge: "পরিচালনা পর্ষদ",
+      teamHeading: "নেতৃত্বে আছেন যারা",
+      quoteBadge: "দ্রুত কোটেশন",
+      quoteHeading: "বিনামূল্যে কোটেশন ও পরামর্শ নিন",
+      quoteIntro: "পার্টসের নাম বা চাহিদা লিখে পাঠান — সরাসরি আমাদের টিমের সাথে হোয়াটসঅ্যাপে যুক্ত হবেন।",
+      mapHeading: "অফিস ঠিকানা ও গুগল ম্যাপ"
     },
     en: {
       home: "Home",
@@ -81,8 +117,44 @@ const RMT_APP = (() => {
       modalClose: "Close",
       officeDhaka: "Dhaka Head Office",
       officeManikganj: "Manikganj Office",
-      callForPrice: "Contact for Quote",
-      priceLabel: "Price:"
+      callForPrice: "Call for Price:",
+      priceLabel: "Price:",
+      slogan: "Your Reliable Partner in Your Business",
+      strip1: "100% Genuine Spares",
+      strip2: "24-Hour Dispatch",
+      strip3: "Expert Engineering Team",
+      strip4: "24/7 Emergency Support",
+      aboutBadge: "About Us",
+      aboutHeading: "Complete Auto Rice Mill Spares & Engineering",
+      aboutCopy: "Bangladesh's trusted partner for genuine rice mill spare parts, machinery supply, and industrial solar solutions.",
+      aboutB1: "Direct Factory-Imported Genuine Spares",
+      aboutB2: "Rapid Breakdown Support & Calibration",
+      aboutB3: "Direct Dispatch from Dhaka & Manikganj",
+      learnMore: "About Our Company",
+      servicesBadge: "Services & Solutions",
+      servicesHeading: "High-Performance Mill & Solar Solutions",
+      servicesIntro: "From turnkey rice mill plants to commercial solar power and 24/7 emergency maintenance.",
+      statProjects: "Projects Completed",
+      statYears: "Years of Excellence",
+      productsBadge: "Products",
+      productsHeading: "Featured Spares & Machinery",
+      viewAllCatalog: "View Full 37+ Product Catalog",
+      whyBadge: "The Rice Mill Trade Promise",
+      whyHeading: "Built for Zero Downtime & Peak Yield",
+      promise1Title: "100% Genuine Spares",
+      promise1Copy: "Verified wear-resistant parts for boilers, screw compressors, and polishers.",
+      promise2Title: "Expert Engineering Team",
+      promise2Copy: "Turnkey plant layout, solar audits, and on-site technical diagnostics.",
+      promise3Title: "24/7 Rapid Dispatch",
+      promise3Copy: "Same-day emergency courier delivery across every district in Bangladesh.",
+      videoHeading: "Live Parboiling & Mega Rice Mill Project",
+      catalogsHeading: "Official PDF Catalogs & Price Lists",
+      teamBadge: "Leadership",
+      teamHeading: "Meet Our Management Team",
+      quoteBadge: "Free Estimate",
+      quoteHeading: "Request a Fast B2B Quotation",
+      quoteIntro: "Share your required part name or project scope and connect directly on WhatsApp.",
+      mapHeading: "Office Locations & Google Maps"
     },
     zh: {
       home: "首页",
@@ -113,8 +185,44 @@ const RMT_APP = (() => {
       modalClose: "关闭",
       officeDhaka: "达卡总办事处",
       officeManikganj: "马尼克甘杰分部",
-      callForPrice: "联系获取优惠报价",
-      priceLabel: "价格:"
+      callForPrice: "来电询价:",
+      priceLabel: "价格:",
+      slogan: "您值得信赖的商业合作伙伴",
+      strip1: "100% 原厂正品配件",
+      strip2: "24 小时极速发货",
+      strip3: "专业工程技术团队",
+      strip4: "24/7 全天候应急支持",
+      aboutBadge: "关于我们",
+      aboutHeading: "一站式大米加工配件与工程方案",
+      aboutCopy: "孟加拉国值得信赖的大米加工备件、机械设备与工业光伏发电合作伙伴。",
+      aboutB1: "原厂直供高耐磨核心配件",
+      aboutB2: "快速现场故障排查与校准",
+      aboutB3: "达卡与马尼克甘杰双仓直发",
+      learnMore: "了解更多",
+      servicesBadge: "核心服务",
+      servicesHeading: "高效米厂与工业光伏解决方案",
+      servicesIntro: "从整厂设计、太阳能节电到全天候机械维修，提供一站式支持。",
+      statProjects: "成功项目",
+      statYears: "行业经验",
+      productsBadge: "产品中心",
+      productsHeading: "热销机械配件与核心部件",
+      viewAllCatalog: "查看完整 37+ 产品目录",
+      whyBadge: "品质承诺",
+      whyHeading: "保障米厂零停机与高产出",
+      promise1Title: "正品质量保证",
+      promise1Copy: "严格筛选锅炉、螺杆空压机与抛光机耐磨核心部件。",
+      promise2Title: "资深工程师团队",
+      promise2Copy: "提供整厂工艺设计、光伏能源审计与现场技术指导。",
+      promise3Title: "全天候快速配送",
+      promise3Copy: "紧急备件全孟加拉国当日直发。",
+      videoHeading: "大型蒸谷与碾米厂实景工程",
+      catalogsHeading: "官方 PDF 产品样本与手册",
+      teamBadge: "管理团队",
+      teamHeading: "核心领导层",
+      quoteBadge: "免费估价",
+      quoteHeading: "立即获取 B2B 快捷报价",
+      quoteIntro: "填写所需备件型号或项目需求，直连 WhatsApp 工程顾问。",
+      mapHeading: "办公地址与地图导航"
     },
     tr: {
       home: "Ana Sayfa",
@@ -145,8 +253,44 @@ const RMT_APP = (() => {
       modalClose: "Kapat",
       officeDhaka: "Dakka Merkez Ofisi",
       officeManikganj: "Manikganj Şubesi",
-      callForPrice: "Fiyat İçin İletişime Geçin",
-      priceLabel: "Fiyat:"
+      callForPrice: "Fiyat İçin Arayın:",
+      priceLabel: "Fiyat:",
+      slogan: "İşinizde Güvenilir Çözüm Ortağınız",
+      strip1: "%100 Orijinal Parça",
+      strip2: "24 Saatte Teslimat",
+      strip3: "Uzman Mühendislik",
+      strip4: "7/24 Acil Destek",
+      aboutBadge: "Hakkımızda",
+      aboutHeading: "Eksiksiz Pirinç Fabrikası ve Solar Çözümler",
+      aboutCopy: "Orijinal pirinç değirmeni yedek parçaları, makineler ve endüstriyel güneş enerjisi çözümleri.",
+      aboutB1: "Doğrudan İthal Orijinal Yedek Parçalar",
+      aboutB2: "Kesintisiz Üretim İçin Hızlı Teknik Destek",
+      aboutB3: "Dakka ve Manikganj Stoklarından Doğrudan Sevkiyat",
+      learnMore: "Bizi Tanıyın",
+      servicesBadge: "Hizmetlerimiz",
+      servicesHeading: "Yüksek Verimli Değirmen ve Solar Çözümler",
+      servicesIntro: "Anahtar teslim fabrika kurulumundan endüstriyel güneş enerjisi ve 7/24 bakıma kadar.",
+      statProjects: "Tamamlanan Proje",
+      statYears: "Yıllık Deneyim",
+      productsBadge: "Ürün Kataloğu",
+      productsHeading: "Öne Çıkan Parçalar ve Makineler",
+      viewAllCatalog: "Tüm 37+ Ürün Kataloğunu Gör",
+      whyBadge: "Güvence",
+      whyHeading: "Kesintisiz Çalışma İçin Güçlü Destek",
+      promise1Title: "%100 Orijinal Garanti",
+      promise1Copy: "Kazan, vidalı kompresör ve parlatıcılar için onaylı yüksek dayanımlı parçalar.",
+      promise2Title: "Uzman Mühendislik",
+      promise2Copy: "Tesis projelendirme, enerji etüdü ve yerinde arıza giderme.",
+      promise3Title: "7/24 Hızlı Sevkiyat",
+      promise3Copy: "Acil durumlarda ülke çapında aynı gün kargo imkanı.",
+      videoHeading: "Canlı Parboiling ve Fabrika Projesi",
+      catalogsHeading: "Resmi PDF Kataloglar",
+      teamBadge: "Yönetim",
+      teamHeading: "Yönetim Ekibimiz",
+      quoteBadge: "Hızlı Teklif",
+      quoteHeading: "Ücretsiz B2B Fiyat Teklifi Alın",
+      quoteIntro: "Parça adını yazın, doğrudan WhatsApp üzerinden ekibimize ulaşın.",
+      mapHeading: "Ofis Adresleri ve Haritalar"
     }
   };
 
@@ -170,8 +314,8 @@ const RMT_APP = (() => {
     if (customTheme) {
       try { theme = { ...theme, ...JSON.parse(customTheme) }; } catch (e) {}
     }
-    const primary = theme.primaryColor || '#0f3460';
-    const secondary = theme.secondaryColor || '#e67e22';
+    const primary = theme.primaryColor || '#034CAA';
+    const secondary = theme.secondaryColor || '#D70013';
     const accent = theme.accentColor || '#25d366';
 
     document.documentElement.style.setProperty('--primary', primary);
@@ -230,6 +374,7 @@ const RMT_APP = (() => {
     applyLanguageTexts();
     renderDynamicContent();
     renderHeroSlide(state.currentSlideIdx);
+    setupScrollAnimations();
   }
 
   function t(key) {
@@ -250,12 +395,28 @@ const RMT_APP = (() => {
   function setupNav() {
     const hamburger = document.getElementById('hamburger');
     const navMenu = document.getElementById('navMenu');
-    if (hamburger && navMenu) {
-      hamburger.addEventListener('click', () => navMenu.classList.toggle('active'));
-      navMenu.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => navMenu.classList.remove('active'));
-      });
+    const backdrop = document.getElementById('navBackdrop');
+    if (!hamburger || !navMenu) return;
+
+    function toggleDrawer(open) {
+      const isOpen = typeof open === 'boolean' ? open : !navMenu.classList.contains('active');
+      navMenu.classList.toggle('active', isOpen);
+      if (backdrop) backdrop.classList.toggle('active', isOpen);
+      hamburger.setAttribute('aria-expanded', String(isOpen));
+      document.body.style.overflow = isOpen ? 'hidden' : '';
     }
+
+    hamburger.addEventListener('click', () => toggleDrawer());
+    if (backdrop) backdrop.addEventListener('click', () => toggleDrawer(false));
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => toggleDrawer(false));
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navMenu.classList.contains('active')) {
+        toggleDrawer(false);
+        hamburger.focus();
+      }
+    });
   }
 
   function setupHeroSlider() {
@@ -433,7 +594,7 @@ const RMT_APP = (() => {
     const imgSrc = resolvePublicImg(p.image);
 
     const priceHtml = `<div class="price-hidden-bar">
-    <span>📞 মূল্য জানতে কল করুন:</span>
+    <span>📞 ${t('callForPrice')}</span>
     <a href="tel:01348249343" class="price-phone-link">01348249343</a>
   </div>`;
 
@@ -568,19 +729,24 @@ const RMT_APP = (() => {
       const waUrl = getWhatsAppUrl(s.whatsappMsg || `Inquiry for ${s.title}`);
 
       const serviceMedia = s.image ? `
-        <div class="service-img-box" style="margin-bottom:14px; border-radius:8px; overflow:hidden; height:180px; background:#f1f5f9; border:1px solid #e2e8f0;">
-          <img src="${resolvePublicImg(s.image)}" alt="${title}" style="width:100%; height:100%; object-fit:cover;" onerror="this.parentElement.style.display='none'">
+        <div class="service-img-box">
+          <img src="${resolvePublicImg(s.image)}" alt="${title}" loading="lazy" onerror="this.parentElement.style.display='none'">
         </div>
-      ` : `<div class="service-icon">${s.icon || '⚙️'}</div>`;
+      ` : '';
 
       return `
         <article class="service-card fade-in">
+          <div class="service-icon-float" aria-hidden="true">${s.icon || '⚙️'}</div>
           ${serviceMedia}
           <h3>${title}</h3>
+          <div class="service-accent-line"></div>
           <p>${summary}</p>
-          <a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm" style="margin-top:auto;">
-            <span>💬 ${t('waInquire')}</span>
-          </a>
+          <div class="service-card-footer">
+            <a href="${waUrl}" target="_blank" rel="noopener" class="btn-pill-cta">
+              <span>${t('waInquire')}</span>
+              <span class="btn-pill-circle" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
         </article>
       `;
     }).join('');

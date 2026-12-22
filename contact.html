@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>যোগাযোগ ও অফিস ঠিকানা | Rice Mill Trade</title>
   <meta name="description" content="রাইস মিল ট্রেডের সাথে যোগাযোগ করুন - ঢাকা নিকুঞ্জ-২ প্রধান কার্যালয় এবং মানিকগঞ্জ অফিস। সরাসরি ফোন: 01348249343, হোয়াটসঅ্যাপ ও গুগল ম্যাপ।">
   <link rel="icon" type="image/png" href="assets/images/brand/logo.png">
@@ -16,10 +16,13 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://ricemilltrade.com/assets/images/brand/meta-og-image.jpg">
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
   <link rel="canonical" href="https://ricemilltrade.com/contact.html">
-  <!-- JSON-LD Structured Data for Google Search -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -57,40 +60,47 @@
 <body>
   <a href="#main-content" class="skip-link">মূল কন্টেন্টে চলে যান</a>
 
-  <!-- Header -->
-  <header class="header">
-    <div class="container navbar">
-      <a href="index.html" class="logo-brand" aria-label="Rice Mill Trade">
-        <img src="assets/images/brand/logo.png" alt="Rice Mill Trade" class="logo-img">
-      </a>
+  <!-- Floating Pill Header -->
+  <div class="header-spacer">
+    <header class="header">
+      <div class="container">
+        <div class="header-pill">
+          <a href="index.html" class="logo-brand" aria-label="Rice Mill Trade">
+            <img src="assets/images/brand/logo.png" alt="Rice Mill Trade — Your Reliable Partner in Your Business" class="logo-img">
+          </a>
 
-      <nav class="nav-menu" id="navMenu">
-        <a href="index.html" class="nav-link" data-i18n="home">হোম</a>
-        <a href="about.html" class="nav-link" data-i18n="about">আমাদের সম্পর্কে</a>
-        <a href="services.html" class="nav-link" data-i18n="services">সার্ভিসসমূহ</a>
-        <a href="products.html" class="nav-link" data-i18n="products">পণ্য ক্যাটালগ</a>
-        <a href="contact.html" class="nav-link active" data-i18n="contact">যোগাযোগ</a>
-      </nav>
+          <nav class="nav-menu" id="navMenu" aria-label="Primary">
+            <a href="index.html" class="nav-link" data-i18n="home">হোম</a>
+            <a href="about.html" class="nav-link" data-i18n="about">আমাদের সম্পর্কে</a>
+            <a href="services.html" class="nav-link" data-i18n="services">সার্ভিসসমূহ</a>
+            <a href="products.html" class="nav-link" data-i18n="products">পণ্য ক্যাটালগ</a>
+            <a href="contact.html" class="nav-link active" aria-current="page" data-i18n="contact">যোগাযোগ</a>
+          </nav>
 
-      <div class="header-actions">
-        <!-- 4 Languages: বাংলা, English, 中文, Türkçe -->
-        <div class="lang-switcher" aria-label="Language Selector">
-          <button class="lang-btn active" data-lang="bn">বাং</button>
-          <button class="lang-btn" data-lang="en">EN</button>
-          <button class="lang-btn" data-lang="zh">中</button>
-          <button class="lang-btn" data-lang="tr">TR</button>
+          <div class="header-actions">
+            <div class="lang-switcher" aria-label="Language Selector">
+              <button class="lang-btn active" data-lang="bn" type="button">বাং</button>
+              <button class="lang-btn" data-lang="en" type="button">EN</button>
+              <button class="lang-btn" data-lang="zh" type="button">中</button>
+              <button class="lang-btn" data-lang="tr" type="button">TR</button>
+            </div>
+            <a href="contact.html#quote" class="btn-nav-quote">
+              <span data-i18n="getQuote">কোটেশন নিন</span>
+              <span class="btn-pill-circle" aria-hidden="true">&rarr;</span>
+            </a>
+            <button class="hamburger" id="hamburger" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navMenu">
+              <span></span><span></span><span></span>
+            </button>
+          </div>
         </div>
-        <a href="contact.html#quote" class="btn-nav-quote" data-i18n="getQuote">কোটেশন নিন</a>
-        <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
-          <span></span><span></span><span></span>
-        </button>
       </div>
-    </div>
-  </header>
+    </header>
+  </div>
+  <div class="nav-backdrop" id="navBackdrop"></div>
 
   <main id="main-content">
-    <section class="page-header">
-      <div class="container page-header-content">
+    <section class="page-header" style="background-image: linear-gradient(90deg, rgba(4, 34, 72, 0.95) 0%, rgba(4, 34, 72, 0.80) 55%, rgba(3, 76, 170, 0.65) 100%), url('assets/images/hero/hero-5-compressor.webp');">
+      <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="index.html">হোম</a>
           <span>/</span>
@@ -102,26 +112,26 @@
     </section>
 
     <!-- Quick Contact Cards -->
-    <section class="section" style="padding-top:40px; padding-bottom:20px;">
+    <section class="section" style="padding-bottom: 12px;">
       <div class="container">
         <div class="grid grid-3">
-          <div style="background:#fff; padding:20px; border-radius:10px; border-top:4px solid var(--secondary); box-shadow:var(--shadow-sm); text-align:center;">
-            <div style="font-size:1.8rem; margin-bottom:6px;">📞</div>
-            <h4 style="color:var(--primary-dark); font-size:1.1rem; margin-bottom:4px;">হটলাইন ফোন</h4>
+          <div style="background:var(--surface-tint); padding:24px; border-radius:20px; border:1px solid var(--border-tint); text-align:center;">
+            <div style="font-size:1.8rem; margin-bottom:8px;">📞</div>
+            <h4 style="color:var(--primary-dark); font-size:1.1rem; margin-bottom:10px;">হটলাইন ফোন</h4>
             <a href="tel:01348249343" class="btn btn-secondary btn-sm" style="width:100%;">01348249343</a>
           </div>
 
-          <div style="background:#fff; padding:20px; border-radius:10px; border-top:4px solid var(--whatsapp); box-shadow:var(--shadow-sm); text-align:center;">
-            <div style="font-size:1.8rem; margin-bottom:6px;">💬</div>
-            <h4 style="color:var(--primary-dark); font-size:1.1rem; margin-bottom:4px;">হোয়াটসঅ্যাপ বিজনেস</h4>
+          <div style="background:var(--surface-tint); padding:24px; border-radius:20px; border:1px solid var(--border-tint); text-align:center;">
+            <div style="font-size:1.8rem; margin-bottom:8px;">💬</div>
+            <h4 style="color:var(--primary-dark); font-size:1.1rem; margin-bottom:10px;">হোয়াটসঅ্যাপ বিজনেস</h4>
             <a href="https://wa.me/8801348249343?text=Hello%20Rice%20Mill%20Trade,%20I%20am%20contacting%20you%20from%20your%20website." target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm" style="width:100%;">
               <span>সরাসরি চ্যাট শুরু করুন</span>
             </a>
           </div>
 
-          <div style="background:#fff; padding:20px; border-radius:10px; border-top:4px solid var(--primary); box-shadow:var(--shadow-sm); text-align:center;">
-            <div style="font-size:1.8rem; margin-bottom:6px;">✉️</div>
-            <h4 style="color:var(--primary-dark); font-size:1.1rem; margin-bottom:4px;">অফিসিয়াল ইমেইল</h4>
+          <div style="background:var(--surface-tint); padding:24px; border-radius:20px; border:1px solid var(--border-tint); text-align:center;">
+            <div style="font-size:1.8rem; margin-bottom:8px;">✉️</div>
+            <h4 style="color:var(--primary-dark); font-size:1.1rem; margin-bottom:10px;">অফিসিয়াল ইমেইল</h4>
             <a href="mailto:ricemilltrade@gmail.com" class="btn btn-primary btn-sm" style="width:100%;">ricemilltrade@gmail.com</a>
           </div>
         </div>
@@ -129,10 +139,11 @@
     </section>
 
     <!-- B2B Quote Form & Offices -->
-    <section class="section" id="quote" style="padding-top:20px;">
+    <section class="section" id="quote">
       <div class="container">
         <div class="contact-layout">
           <div class="quote-form-card fade-in">
+            <span class="eyebrow-pill" data-i18n="quoteBadge">দ্রুত কোটেশন</span>
             <h3>B2B কোটেশন ও রিকোয়েস্ট</h3>
             <p>আপনার চাহিদা অনুযায়ী পার্টসের বিবরণ পূরণ করে সরাসরি আমাদের পরিচালনা টিমের সাথে যুক্ত হোন।</p>
             <form id="b2bQuoteForm">
@@ -154,23 +165,23 @@
                 <label class="form-label">প্রয়োজনীয় পার্টস বা বিবরণ</label>
                 <textarea name="notes" rows="3" class="form-control" placeholder="পার্টসের নাম, মডেল নম্বর বা নির্দেশনা..."></textarea>
               </div>
-              <button type="submit" class="btn btn-whatsapp" style="width:100%; padding:12px;">
-                <span>💬 হোয়াটসঅ্যাপে কোটেশন পাঠান</span>
+              <button type="submit" class="btn-pill-cta" style="width:100%; justify-content:center;">
+                <span data-i18n="sendWaQuote">হোয়াটসঅ্যাপে কোটেশন পাঠান</span>
+                <span class="btn-pill-circle" aria-hidden="true">&rarr;</span>
               </button>
             </form>
           </div>
 
-          <!-- Offices info -->
-          <div class="fade-in" style="display:flex; flex-direction:column; gap:16px;">
-            <div style="background:#fff; padding:22px; border-radius:10px; border:1px solid #e2e8f0;">
-              <h4 style="color:var(--primary); margin-bottom:8px;">ঢাকা প্রধান কার্যালয়</h4>
-              <p style="font-size:0.9rem; color:#475569; margin-bottom:6px;">📍 প্রতীক্ষা (৪র্থ তলা), বাড়ি #১৩, রোড #১০, নিকুঞ্জ-২, খিলক্ষেত, ঢাকা-১২২৯</p>
-              <p style="font-size:0.9rem; color:#475569;">📞 01348249343 | ✉️ ricemilltrade@gmail.com</p>
+          <div class="fade-in" style="display:flex; flex-direction:column; gap:18px;">
+            <div style="background:#ffffff; padding:24px; border-radius:20px; border:1px solid var(--border-tint); box-shadow:var(--shadow-sm);">
+              <h4 style="color:var(--primary-dark); margin-bottom:8px; font-size:1.15rem;" data-i18n="officeDhaka">ঢাকা প্রধান কার্যালয়</h4>
+              <p style="font-size:0.92rem; color:var(--text-body); margin-bottom:6px;">📍 প্রতীক্ষা (৪র্থ তলা), বাড়ি #১৩, রোড #১০, নিকুঞ্জ-২, খিলক্ষেত, ঢাকা-১২২৯</p>
+              <p style="font-size:0.92rem; color:var(--primary-dark); font-weight:600;">📞 01348249343 | ✉️ ricemilltrade@gmail.com</p>
             </div>
-            <div style="background:#fff; padding:22px; border-radius:10px; border:1px solid #e2e8f0;">
-              <h4 style="color:var(--primary); margin-bottom:8px;">মানিকগঞ্জ শাখা অফিস</h4>
-              <p style="font-size:0.9rem; color:#475569; margin-bottom:6px;">📍 ১: ৪৭/১, আউতপাড়া, বেতিলা, মানিকগঞ্জ সদর, মানিকগঞ্জ</p>
-              <p style="font-size:0.9rem; color:#475569;">📞 01348249343 | 💬 01348249343</p>
+            <div style="background:#ffffff; padding:24px; border-radius:20px; border:1px solid var(--border-tint); box-shadow:var(--shadow-sm);">
+              <h4 style="color:var(--primary-dark); margin-bottom:8px; font-size:1.15rem;" data-i18n="officeManikganj">মানিকগঞ্জ শাখা অফিস</h4>
+              <p style="font-size:0.92rem; color:var(--text-body); margin-bottom:6px;">📍 ১: ৪৭/১, আউতপাড়া, বেতিলা, মানিকগঞ্জ সদর, মানিকগঞ্জ</p>
+              <p style="font-size:0.92rem; color:var(--primary-dark); font-weight:600;">📞 01348249343 | 💬 WhatsApp: +880 1348-249343</p>
             </div>
           </div>
         </div>
@@ -178,19 +189,19 @@
     </section>
 
     <!-- Maps -->
-    <section class="section section-alt" style="padding:50px 0;">
+    <section class="section section-tint">
       <div class="container">
         <div class="grid grid-2">
           <div class="office-card fade-in">
             <div class="office-body">
-              <h4 style="color:var(--primary); margin-bottom:6px;">ঢাকা অফিস ম্যাপ</h4>
+              <h4 style="color:var(--primary-dark);">ঢাকা অফিস ম্যাপ</h4>
             </div>
             <iframe class="office-map-frame" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3650.089851610477!2d90.41724207593257!3d23.815383586274478!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c70014631317%3A0xe54fb797c27076ec!2sNikunja-2%2C%20Dhaka%201229!5e0!3m2!1sen!2sbd!4v1710000000000!5m2!1sen!2sbd" loading="lazy" title="Dhaka Map"></iframe>
           </div>
 
           <div class="office-card fade-in">
             <div class="office-body">
-              <h4 style="color:var(--primary); margin-bottom:6px;">মানিকগঞ্জ অফিস ম্যাপ</h4>
+              <h4 style="color:var(--primary-dark);">মানিকগঞ্জ অফিস ম্যাপ</h4>
             </div>
             <iframe class="office-map-frame" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14603.208571064562!2d89.98822003889158!3d23.861184976722822!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39fe15bb7c0c1b75%3A0x63158c3dbcb7609a!2sBetila%2C%20Manikganj!5e0!3m2!1sen!2sbd!4v1710000000000!5m2!1sen!2sbd" loading="lazy" title="Manikganj Map"></iframe>
           </div>
@@ -207,13 +218,19 @@
     </a>
   </div>
 
-  <!-- Footer -->
+  <!-- Deep Navy Footer -->
   <footer class="footer">
+    <div class="container footer-top-bar">
+      <div class="footer-slogan-tag">
+        Rice Mill Trade — <span>Your Reliable Partner in Your Business</span>
+      </div>
+      <div class="social-links-bar"></div>
+    </div>
+
     <div class="container footer-grid">
       <div class="footer-col footer-about">
         <h4>Rice Mill Trade</h4>
         <p>অটো রাইস মিল টেকনোলজি, জেনুইন স্পেয়ার পার্টস, রিকন্ডিশন্ড মেশিনারিজ এবং ইন্ডাস্ট্রিয়াল সোলার সলিউশন।</p>
-        <div class="social-links-bar" style="margin-bottom:14px;"></div>
       </div>
       <div class="footer-col">
         <h4>মেন্যু</h4>

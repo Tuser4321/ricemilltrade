@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>সেবাসমূহ ও ইঞ্জিনিয়ারিং সলিউশন | Rice Mill Trade</title>
   <meta name="description" content="রাইস মিল ট্রেডের প্রকৌশল ও সেবা - সম্পূর্ণ অটো রাইস মিল প্ল্যান্ট সেটআপ, ইন্ডাস্ট্রিয়াল সোলার প্রজেক্ট, বয়লার ও কম্প্রেসর ইঞ্জিনিয়ারিং।">
   <link rel="icon" type="image/png" href="assets/images/brand/logo.png">
@@ -16,10 +16,13 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://ricemilltrade.com/assets/images/brand/meta-og-image.jpg">
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
   <link rel="canonical" href="https://ricemilltrade.com/services.html">
-  <!-- JSON-LD Structured Data for Google Search -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -57,40 +60,47 @@
 <body>
   <a href="#main-content" class="skip-link">মূল কন্টেন্টে চলে যান</a>
 
-  <!-- Header -->
-  <header class="header">
-    <div class="container navbar">
-      <a href="index.html" class="logo-brand" aria-label="Rice Mill Trade">
-        <img src="assets/images/brand/logo.png" alt="Rice Mill Trade" class="logo-img">
-      </a>
+  <!-- Floating Pill Header -->
+  <div class="header-spacer">
+    <header class="header">
+      <div class="container">
+        <div class="header-pill">
+          <a href="index.html" class="logo-brand" aria-label="Rice Mill Trade">
+            <img src="assets/images/brand/logo.png" alt="Rice Mill Trade — Your Reliable Partner in Your Business" class="logo-img">
+          </a>
 
-      <nav class="nav-menu" id="navMenu">
-        <a href="index.html" class="nav-link" data-i18n="home">হোম</a>
-        <a href="about.html" class="nav-link" data-i18n="about">আমাদের সম্পর্কে</a>
-        <a href="services.html" class="nav-link active" data-i18n="services">সার্ভিসসমূহ</a>
-        <a href="products.html" class="nav-link" data-i18n="products">পণ্য ক্যাটালগ</a>
-        <a href="contact.html" class="nav-link" data-i18n="contact">যোগাযোগ</a>
-      </nav>
+          <nav class="nav-menu" id="navMenu" aria-label="Primary">
+            <a href="index.html" class="nav-link" data-i18n="home">হোম</a>
+            <a href="about.html" class="nav-link" data-i18n="about">আমাদের সম্পর্কে</a>
+            <a href="services.html" class="nav-link active" aria-current="page" data-i18n="services">সার্ভিসসমূহ</a>
+            <a href="products.html" class="nav-link" data-i18n="products">পণ্য ক্যাটালগ</a>
+            <a href="contact.html" class="nav-link" data-i18n="contact">যোগাযোগ</a>
+          </nav>
 
-      <div class="header-actions">
-        <!-- 4 Languages: বাংলা, English, 中文, Türkçe -->
-        <div class="lang-switcher" aria-label="Language Selector">
-          <button class="lang-btn active" data-lang="bn">বাং</button>
-          <button class="lang-btn" data-lang="en">EN</button>
-          <button class="lang-btn" data-lang="zh">中</button>
-          <button class="lang-btn" data-lang="tr">TR</button>
+          <div class="header-actions">
+            <div class="lang-switcher" aria-label="Language Selector">
+              <button class="lang-btn active" data-lang="bn" type="button">বাং</button>
+              <button class="lang-btn" data-lang="en" type="button">EN</button>
+              <button class="lang-btn" data-lang="zh" type="button">中</button>
+              <button class="lang-btn" data-lang="tr" type="button">TR</button>
+            </div>
+            <a href="contact.html#quote" class="btn-nav-quote">
+              <span data-i18n="getQuote">কোটেশন নিন</span>
+              <span class="btn-pill-circle" aria-hidden="true">&rarr;</span>
+            </a>
+            <button class="hamburger" id="hamburger" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navMenu">
+              <span></span><span></span><span></span>
+            </button>
+          </div>
         </div>
-        <a href="contact.html#quote" class="btn-nav-quote" data-i18n="getQuote">কোটেশন নিন</a>
-        <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
-          <span></span><span></span><span></span>
-        </button>
       </div>
-    </div>
-  </header>
+    </header>
+  </div>
+  <div class="nav-backdrop" id="navBackdrop"></div>
 
   <main id="main-content">
-    <section class="page-header">
-      <div class="container page-header-content">
+    <section class="page-header" style="background-image: linear-gradient(90deg, rgba(4, 34, 72, 0.95) 0%, rgba(4, 34, 72, 0.80) 55%, rgba(3, 76, 170, 0.65) 100%), url('assets/images/hero/hero-2-solar.webp');">
+      <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="index.html">হোম</a>
           <span>/</span>
@@ -102,11 +112,16 @@
     </section>
 
     <!-- Services Grid -->
-    <section class="section" style="padding:60px 0;">
+    <section class="section">
       <div class="container">
-        <div class="section-title fade-in" style="margin-bottom:35px;">
-          <span class="section-title-badge">সেবা ও প্রকৌশল</span>
-          <h2>রাইস মিল ট্রেডের ৬টি প্রধান সেবামূলক স্তম্ভ</h2>
+        <div class="section-header-split fade-in">
+          <div class="section-header-left">
+            <span class="eyebrow-pill" data-i18n="servicesBadge">সেবা ও প্রকৌশল</span>
+            <h2>রাইস মিল ট্রেডের ৬টি প্রধান সেবামূলক স্তম্ভ</h2>
+          </div>
+          <div class="section-header-right">
+            <p data-i18n="servicesIntro">রাইস মিল সেটআপ থেকে সোলার পাওয়ার ও জরুরি মেইনটেন্যান্স — এক ছাদের নিচে সব সেবা।</p>
+          </div>
         </div>
         <div class="grid grid-3" id="services-grid">
           <!-- Populated dynamically -->
@@ -114,24 +129,25 @@
       </div>
     </section>
 
-    <!-- Clean Solar Highlight -->
-    <section class="section" style="background:#0b132b; color:#fff; padding:60px 0;">
+    <!-- Clean Solar Highlight (FluxAiris Dark Showcase) -->
+    <section class="dark-showcase-section" style="margin-bottom: 40px;">
       <div class="container">
         <div class="grid grid-2" style="align-items:center; gap:36px;">
           <div class="fade-in">
-            <span class="section-title-badge" style="background:rgba(243,156,18,0.18); color:#f39c12;">রিনিউয়েবল এনার্জি</span>
-            <h2 style="color:#ffffff; font-size:2rem; margin-bottom:14px;">কারখানার বিদ্যুৎ খরচ কমিয়ে আনুন ৬০-৭০%</h2>
-            <p style="color:#cbd5e1; font-size:0.95rem; margin-bottom:18px; line-height:1.6;">
+            <span class="eyebrow-pill">রিনিউয়েবল এনার্জি</span>
+            <h2 style="font-size: clamp(1.7rem, 1.15rem + 1.5vw, 2.4rem); margin-bottom:14px;">কারখানার বিদ্যুৎ খরচ কমিয়ে আনুন ৬০-৭০%</h2>
+            <p style="color:#cbd5e1; font-size:0.98rem; margin-bottom:22px; line-height:1.6;">
               উচ্চ বিদ্যুতের ট্যারিফে মিলের মুনাফা বাড়াতে রাইস মিল ট্রেড নিয়ে এসেছে হেভি-ডিউটি রুফটপ ও গ্রাউন্ড-মাউন্টেড অন-গ্রিড সোলার সিস্টেম।
             </p>
-            <a href="https://wa.me/8801348249343?text=Hello%20Rice%20Mill%20Trade,%20I%20am%20interested%20in%20an%20Industrial%20Solar%20Power%20Project." target="_blank" rel="noopener" class="btn btn-secondary">
-              <span>☀️ সোলার অডিট সম্পর্কে আলোচনা করুন</span>
+            <a href="https://wa.me/8801348249343?text=Hello%20Rice%20Mill%20Trade,%20I%20am%20interested%20in%20an%20Industrial%20Solar%20Power%20Project." target="_blank" rel="noopener" class="btn-pill-cta btn-pill-red">
+              <span>সোলার অডিট সম্পর্কে জানুন</span>
+              <span class="btn-pill-circle" aria-hidden="true">&rarr;</span>
             </a>
           </div>
 
-          <div class="fade-in" style="background:rgba(255,255,255,0.05); padding:24px; border-radius:10px; border:1px solid rgba(255,255,255,0.12);">
-            <h3 style="color:#fbd38d; font-size:1.25rem; margin-bottom:10px;">বিনামূল্যে সোলার অডিট</h3>
-            <p style="color:#94a3b8; font-size:0.88rem; margin-bottom:16px;">আপনার ফ্যাক্টরির বিদ্যুৎ বিলের ছবি পাঠিয়ে কত কিলোওয়াট সোলার সিস্টেম প্রয়োজন তার ফ্রি রিপোর্ট নিন।</p>
+          <div class="fade-in" style="background:rgba(255,255,255,0.06); padding:28px; border-radius:24px; border:1px solid rgba(255,255,255,0.16);">
+            <h3 style="color:#ffffff; font-size:1.3rem; margin-bottom:10px;">বিনামূল্যে সোলার অডিট</h3>
+            <p style="color:#cbd5e1; font-size:0.92rem; margin-bottom:18px;">আপনার ফ্যাক্টরির বিদ্যুৎ বিলের ছবি পাঠিয়ে কত কিলোওয়াট সোলার সিস্টেম প্রয়োজন তার ফ্রি রিপোর্ট নিন।</p>
             <a href="https://wa.me/8801348249343?text=Hello%20Rice%20Mill%20Trade,%20I%20want%20to%20send%20my%20electricity%20bill%20for%20a%20free%20Solar%20Audit." target="_blank" rel="noopener" class="btn btn-whatsapp" style="width:100%;">
               <span>💬 হোয়াটসঅ্যাপে বিদ্যুৎ বিল পাঠান</span>
             </a>
@@ -149,13 +165,19 @@
     </a>
   </div>
 
-  <!-- Footer -->
+  <!-- Deep Navy Footer -->
   <footer class="footer">
+    <div class="container footer-top-bar">
+      <div class="footer-slogan-tag">
+        Rice Mill Trade — <span>Your Reliable Partner in Your Business</span>
+      </div>
+      <div class="social-links-bar"></div>
+    </div>
+
     <div class="container footer-grid">
       <div class="footer-col footer-about">
         <h4>Rice Mill Trade</h4>
         <p>অটো রাইস মিল টেকনোলজি, জেনুইন স্পেয়ার পার্টস, রিকন্ডিশন্ড মেশিনারিজ এবং ইন্ডাস্ট্রিয়াল সোলার সলিউশন।</p>
-        <div class="social-links-bar" style="margin-bottom:14px;"></div>
       </div>
       <div class="footer-col">
         <h4>মেন্যু</h4>
